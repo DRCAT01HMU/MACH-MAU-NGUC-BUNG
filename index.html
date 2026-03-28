@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU MẠCH MÁU</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU MẠCH MÁU NGỰC – BỤNG
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+Phần 1: Giải phẫu Đại cương các Mạch máu lớn 
+1.1. Động mạch chủ: Các đoạn, Liên quan và Nhánh bên
+Câu 1
+Động mạch chủ lên có nguyên ủy từ đâu và tận cùng ở đâu?
+A. Nguyên ủy từ đáy tâm thất phải, tận cùng ở ngang mức khớp ức - sườn thứ hai.
+B. Nguyên ủy từ lỗ động mạch chủ ở đáy tâm thất trái, tận cùng ở ngang mức bờ trên sụn sườn thứ hai bên trái.
+C. Nguyên ủy từ thân động mạch phổi, tận cùng ở ngang mức bờ dưới đốt sống ngực IV.
+D. Nguyên ủy từ lỗ động mạch chủ ở đáy tâm thất phải, tận cùng ở ngang mức bờ trên sụn sườn thứ ba bên phải.
+Đáp án: B
+Giải thích: Động mạch chủ lên là đoạn đầu tiên của động mạch chủ, có nguyên ủy từ lỗ động mạch chủ ở đáy của tâm thất trái. Vị trí này tương ứng với bờ dưới của sụn sườn thứ 3 bên trái, nằm sau nửa trái của xương ức. Động mạch chạy lên trên, hơi hướng về trước và sang phải, và liên tiếp với cung động mạch chủ tại ngang mức bờ trên của sụn sườn thứ hai bên trái.
+A sai:  Động mạch chủ lên xuất phát từ tâm thất trái, không phải tâm thất phải. Tâm thất phải tống máu vào thân động mạch phổi.
+C sai:  Thân động mạch phổi là một cấu trúc riêng biệt. Bờ dưới đốt sống ngực IV là mốc tận cùng của cung động mạch chủ, không phải động mạch chủ lên.
+D sai:  Nguyên ủy của động mạch chủ lên là từ tâm thất trái.
+Câu 2
+Cấu trúc nào sau đây KHÔNG liên quan trực tiếp với mặt trước của động mạch chủ lên?
+A. Tiểu nhĩ phải
+B. Phễu của tâm thất phải
+C. Thân động mạch phổi
+D. Tĩnh mạch chủ trên
+Đáp án: D
+Giải thích: Động mạch chủ lên có liên quan mật thiết với các cấu trúc trong trung thất giữa. Phía trước nó là tiểu nhĩ phải, phễu của tâm thất phải và đoạn đầu của thân động mạch phổi. Bên trái là thân động mạch phổi. Phía sau là động mạch phổi phải. Tĩnh mạch chủ trên nằm ở bên phải của động mạch chủ lên, không phải phía trước. Do đó, tĩnh mạch chủ trên là cấu trúc không liên quan trực tiếp với mặt trước của động mạch chủ lên.
+Câu 3
+Cung động mạch chủ bắt đầu và kết thúc ở các mốc giải phẫu nào sau đây?
+A. Bắt đầu ở bờ trên sụn sườn 2 trái, kết thúc ở bờ dưới trái thân đốt sống ngực IV.
+B. Bắt đầu ở khớp ức - sườn thứ hai, kết thúc ở lỗ động mạch chủ của cơ hoành (T12).
+C. Bắt đầu ở bờ dưới sụn sườn 3 trái, kết thúc ở bờ dưới trái thân đốt sống ngực V.
+D. Bắt đầu ở bờ trên sụn sườn 2 phải, kết thúc ở bờ trên thân đốt sống ngực IV.
+Đáp án: A
+Giải thích: Cung động mạch chủ là đoạn tiếp theo của động mạch chủ lên. Nó bắt đầu tại ngang mức khớp ức - sườn thứ hai, tương ứng với bờ trên của sụn sườn thứ hai bên trái. Từ đây, cung động mạch chủ chạy lên trên, sang trái, rồi vòng ra sau và đi xuống, tận cùng và liên tiếp với động mạch chủ ngực tại bờ dưới bên trái của thân đốt sống ngực IV (T4).
+B sai:  Lỗ động mạch chủ của cơ hoành (T12) là mốc tận cùng của động mạch chủ ngực và bắt đầu của động mạch chủ bụng.
+C sai:  Bờ dưới sụn sườn 3 trái là mốc nguyên ủy của động mạch chủ lên.
+D sai:  Các mốc giải phẫu được mô tả không chính xác.
+Câu 4
+Thần kinh thanh quản quặt ngược trái có liên quan mật thiết với cấu trúc nào sau đây ở vùng cung động mạch chủ?
+A. Nằm ở bên phải dây chằng động mạch.
+B. Bắt chéo trước cung động mạch chủ cùng với thần kinh hoành.
+C. Nằm ở bên trái dây chằng động mạch.
+D. Chạy phía sau thực quản và khí quản.
+Đáp án: C
+Giải thích: Liên quan phía dưới của cung động mạch chủ rất quan trọng về mặt lâm sàng. Tại đây có chỗ chẽ đôi động mạch phổi, phế quản chính trái, và đặc biệt là dây chằng động mạch (di tích của ống động mạch). Thần kinh thanh quản quặt ngược trái, một nhánh của thần kinh lang thang (thần kinh X) trái, sau khi tách ra sẽ vòng từ trước ra sau bên dưới cung động mạch chủ, ngay tại vị trí bên trái của dây chằng động mạch để đi lên cổ. Tổn thương cung động mạch chủ hoặc phẫu thuật tại vùng này có thể gây liệt dây thanh âm trái.
+A sai:  Thần kinh này nằm bên phải dây chằng động mạch.
+B sai:  Thần kinh hoành trái và lang thang trái bắt chéo mặt trước-trái của cung động mạch chủ, nhưng thần kinh thanh quản quặt ngược trái vòng bên dưới.
+D sai:  Thần kinh này chạy lên trên trong rãnh khí-thực quản, nhưng liên quan trực tiếp với cung động mạch chủ là ở bên trái dây chằng động mạch.
+Câu 5
+Thứ tự các nhánh lớn tách ra từ mặt trên của cung động mạch chủ, từ phải sang trái là:
+A. Động mạch cảnh chung trái, Thân động mạch cánh tay đầu, Động mạch dưới đòn trái.
+B. Thân động mạch cánh tay đầu, Động mạch cảnh chung trái, Động mạch dưới đòn trái.
+C. Động mạch dưới đòn phải, Động mạch cảnh chung phải, Động mạch cảnh chung trái, Động mạch dưới đòn trái.
+D. Thân động mạch cánh tay đầu, Động mạch dưới đòn trái, Động mạch cảnh chung trái.
+Đáp án: B
+Giải thích: Cung động mạch chủ có ba nhánh lớn tách ra từ mặt lồi (mặt trên) của nó. Theo thứ tự từ phải sang trái (cũng là từ trước ra sau), các nhánh này là:
+Thân động mạch cánh tay đầu:  Nhánh lớn nhất, ở bên phải nhất và trước nhất. Sau đó nó chia thành động mạch cảnh chung phải và động mạch dưới đòn phải.
+Động mạch cảnh chung trái:  Tách ra ngay bên trái thân động mạch cánh tay đầu.
+Động mạch dưới đòn trái:  Tách ra sau và bên trái động mạch cảnh chung trái.
+Các lựa chọn A, C, D đều sai về thứ tự hoặc tên gọi các nhánh.
+Câu 6
+Động mạch chủ ngực bắt chéo với thực quản theo cách nào?
+A. Động mạch chủ ngực luôn nằm sau thực quản.
+B. Thực quản luôn nằm bên phải động mạch chủ ngực.
+C. Ở trên, thực quản nằm trước-phải so với động mạch chủ ngực; ở dưới, thực quản nằm trước-trái.
+D. Ở trên, thực quản nằm sau-trái so với động mạch chủ ngực; ở dưới, thực quản nằm trước-phải.
+Đáp án: C
+Giải thích: Động mạch chủ ngực và thực quản có mối liên quan bắt chéo nhau trong trung thất sau. Khi động mạch chủ ngực bắt đầu ở ngang mức T4, nó nằm bên trái cột sống và thực quản nằm ở phía trước-phải của nó. Khi cả hai đi xuống, động mạch chủ ngực có xu hướng đi vào đường giữa, trong khi thực quản di chuyển ra trước và sang trái. Tại vị trí gần cơ hoành, thực quản đã nằm ở phía trước-trái của động mạch chủ ngực. Sự bắt chéo này là một mốc giải phẫu quan trọng trong phẫu thuật và chẩn đoán hình ảnh lồng ngực.
+Câu 7
+Bó mạch - thần kinh gian sườn đi trong rãnh sườn có thứ tự từ trên xuống dưới như thế nào?
+A. Thần kinh - Động mạch - Tĩnh mạch (NAV)
+B. Tĩnh mạch - Động mạch - Thần kinh (VAN)
+C. Động mạch - Tĩnh mạch - Thần kinh (AVN)
+D. Tĩnh mạch - Thần kinh - Động mạch (VNA)
+Đáp án: B
+Giải thích: Các động mạch gian sườn sau, sau khi tách ra từ động mạch chủ ngực, sẽ đi vào khoang gian sườn và chạy trong rãnh sườn ở bờ dưới của xương sườn phía trên. Trong rãnh này, chúng tạo thành một bó mạch - thần kinh. Thứ tự điển hình của các cấu trúc này từ trên xuống dưới là Tĩnh mạch gian sườn sau (Vein), Động mạch gian sườn sau (Artery), và Thần kinh gian sườn (Nerve). Kiến thức này cực kỳ quan trọng khi thực hiện các thủ thuật như chọc dò màng phổi, để tránh làm tổn thương động mạch và thần kinh, người ta thường đưa kim vào sát bờ trên của xương sườn dưới.
+Câu 8
+Động mạch nào sau đây KHÔNG phải là nhánh của động mạch chủ bụng?
+A. Động mạch thân tạng
+B. Động mạch thượng thận trên
+C. Động mạch thận
+D. Động mạch sinh dục (tinh hoàn/buồng trứng)
+Đáp án: B
+Giải thích: Động mạch chủ bụng có nhiều nhánh bên quan trọng. Các nhánh này bao gồm:
+Nhánh tạng không đôi: Động mạch thân tạng, động mạch mạc treo tràng trên, động mạch mạc treo tràng dưới.
+Nhánh tạng đôi: Động mạch thượng thận giữa, động mạch thận, động mạch sinh dục (tinh hoàn hoặc buồng trứng).
+Nhánh thành: Động mạch hoành dưới, các động mạch thắt lưng, động mạch cùng giữa.
+Động mạch thượng thận trên là một nhánh của động mạch hoành dưới, chứ không phải là nhánh trực tiếp của động mạch chủ bụng. Tuyến thượng thận nhận máu từ ba nguồn: động mạch thượng thận trên (từ động mạch hoành dưới), động mạch thượng thận giữa (từ động mạch chủ bụng), và động mạch thượng thận dưới (từ động mạch thận).
+Câu 9
+Tại vị trí kẹp giữa động mạch chủ bụng và động mạch mạc treo tràng trên, có một cấu trúc tĩnh mạch quan trọng đi qua. Đó là tĩnh mạch nào?
+A. Tĩnh mạch lách
+B. Tĩnh mạch thận phải
+C. Tĩnh mạch thận trái
+D. Tĩnh mạch sinh dục trái
+Đáp án: C
+Giải thích:
+Động mạch mạc treo tràng trên (SMA) tách ra từ mặt trước động mạch chủ bụng ở ngang mức L1, ngay dưới động mạch thân tạng. Góc giữa động mạch chủ bụng và SMA là một khoang hẹp. Tĩnh mạch thận trái, trên đường đi từ thận trái để đổ vào tĩnh mạch chủ dưới (nằm bên phải động mạch chủ), phải đi ngang qua góc này. Do đó, nó bị kẹp giữa động mạch chủ bụng (phía sau) và động mạch mạc treo tràng trên (phía trước). Sự chèn ép quá mức tại vị trí này có thể gây ra Hội chứng Kẹp hạt dẻ.
+A sai:  Tĩnh mạch lách đi sau thân tụy và hợp với tĩnh mạch mạc treo tràng trên để tạo thành tĩnh mạch cửa, nằm cao hơn và không bị kẹp theo cách này.
+B sai:  Tĩnh mạch thận phải ngắn và đổ trực tiếp vào tĩnh mạch chủ dưới mà không cần băng qua trước động mạch chủ.
+D sai:  Tĩnh mạch sinh dục trái thường đổ vào tĩnh mạch thận trái, không trực tiếp đi qua vị trí kẹp này.
+Câu 10
+Động mạch chủ bụng tận cùng bằng cách chia thành hai động mạch chậu chung ở ngang mức đốt sống nào?
+A. Đốt sống thắt lưng II (L2)
+B. Đốt sống thắt lưng III (L3)
+C. Đốt sống thắt lưng IV (L4)
+D. Đốt sống thắt lưng V (L5)
+Đáp án: C
+Giải thích: Động mạch chủ bụng đi xuống trên mặt trước các thân đốt sống thắt lưng. Khi tới bờ dưới của đốt sống thắt lưng IV (L4), hơi lệch sang trái đường giữa, nó sẽ chia đôi để tạo thành hai động mạch chậu chung (phải và trái). Đây là một mốc giải phẫu quan trọng, thường được gọi là "chỗ chẽ đôi động mạch chủ", và có thể được xác định trên lâm sàng qua đường nối hai mào chậu (đường Tuffier).
+Câu 11
+Nhánh nào của động mạch chủ ngực cấp máu cho 9 khoang gian sườn dưới cùng?
+A. Các động mạch gian sườn trước
+B. Các động mạch gian sườn trên
+C. Các động mạch gian sườn sau
+D. Các động mạch dưới sườn
+Đáp án: C
+Giải thích: Động mạch chủ ngực cho ra 9 đôi động mạch gian sườn sau để cấp máu cho 9 khoang gian sườn dưới cùng (từ khoang gian sườn 3 đến 11). Hai khoang gian sườn đầu tiên được cấp máu bởi động mạch gian sườn trên cùng, một nhánh của thân sườn-cổ từ động mạch dưới đòn. Các động mạch gian sườn sau này chạy trong rãnh sườn và tiếp nối với các động mạch gian sườn trước (nhánh của động mạch ngực trong). Động mạch dưới sườn là đôi nhánh cuối cùng của động mạch chủ ngực, chạy bên dưới xương sườn 12.
+Câu 12
+Động mạch thân tạng thường tách ra từ động mạch chủ bụng ở ngang mức nào và chia thành những nhánh nào?
+A. Ngang mức T10; chia thành động mạch vị phải, động mạch lách, động mạch gan riêng.
+B. Ngang mức T12-L1; chia thành động mạch vị trái, động mạch lách, động mạch gan chung.
+C. Ngang mức L2; chia thành động mạch vị trái, động mạch tụy, động mạch gan chung.
+D. Ngang mức L3; chia thành động mạch vị-tá tràng, động mạch lách, động mạch gan trái.
+Đáp án: B
+Giải thích: Động mạch thân tạng là nhánh lớn, không đôi, đầu tiên tách ra từ mặt trước của động mạch chủ bụng. Nguyên ủy của nó nằm ngay dưới lỗ động mạch chủ của cơ hoành, tương ứng với khoảng giữa đốt sống ngực XII (T12) và thắt lưng I (L1). Sau một đoạn ngắn chạy ra trước khoảng 1.5 - 2.0 cm, nó chia thành ba nhánh chính là động mạch vị trái, động mạch lách, và động mạch gan chung, cấp máu cho các tạng thuộc tầng trên mạc treo đại tràng ngang (dạ dày, gan, lách, tụy, tá tràng).
+Câu 13
+Động mạch mạc treo tràng dưới tách ra từ động mạch chủ bụng ở vị trí nào và có liên quan trước với cấu trúc nào?
+A. Ngang mức L1, sau đầu tụy.
+B. Ngang mức L2, sau phần lên tá tràng.
+C. Ngang mức L3, sau phần ngang tá tràng.
+D. Ngang mức L4, trước mạc treo ruột non.
+Đáp án: C
+Giải thích:
+Động mạch mạc treo tràng dướilà nhánh không đôi thứ ba tách ra từ mặt trước của động mạch chủ bụng. Nguyên ủy của nó ở ngang mức đốt sống thắt lưng III (L3), khoảng 3-4 cm trên chỗ chẽ đôi động mạch chủ. Tại vị trí nguyên ủy, nó nằm sau phần ngang (phần ba) của tá tràng. Nó cấp máu cho phần cuối của ruột già, từ 1/3 trái của đại tràng ngang đến phần trên trực tràng.
+Câu 14
+So sánh đường đi của động mạch thận phải và động mạch thận trái, đặc điểm nào sau đây là đúng?
+A. Động mạch thận phải ngắn hơn và đi trước tĩnh mạch chủ dưới.
+B. Động mạch thận trái dài hơn và đi sau tĩnh mạch chủ dưới.
+C. Động mạch thận phải dài hơn và đi sau tĩnh mạch chủ dưới.
+D. Động mạch thận trái ngắn hơn và đi trước tĩnh mạch chủ dưới.
+Đáp án: C
+Giải thích: Các động mạch thận tách ra từ hai bên của động mạch chủ bụng ở ngay dưới động mạch mạc treo tràng trên (khoảng L1-L2). Do động mạch chủ bụng nằm lệch về bên trái cột sống, nên động mạch thận phải có đường đi dài hơn động mạch thận trái. Để đến được thận phải, nó phải đi ngang sang phải và bắt chéo phía sau tĩnh mạch chủ dưới. Ngược lại, động mạch thận trái ngắn hơn và đi thẳng đến thận trái mà không cần bắt chéo tĩnh mạch chủ dưới.
+Câu 15
+Các động mạch thắt lưng có đặc điểm nào sau đây?
+A. Gồm 5 đôi, tách ra từ mặt trước động mạch chủ bụng.
+B. Đi trước cơ vuông thắt lưng và đám rối thắt lưng.
+C. Các động mạch bên phải đi sau tĩnh mạch chủ dưới.
+D. Không có nhánh tủy sống.
+Đáp án: C
+Giải thích: Các động mạch thắt lưng là các nhánh thành của động mạch chủ bụng.
+Chúng gồm  4 đôi  (không phải 5), tách ra từ mặt sau-bên của động mạch chủ bụng, tương ứng với 4 đốt sống thắt lưng trên.
+Chúng chạy ra sau-bên, đi  sau  cơ thắt lưng lớn và đám rối thắt lưng, và thường đi sau cơ vuông thắt lưng (trừ động mạch dưới cùng có thể đi trước).
+Do tĩnh mạch chủ dưới nằm bên phải động mạch chủ, các  động mạch thắt lưng bên phải  phải đi  sau tĩnh mạch chủ dưới  để đến thành bụng sau.
+Mỗi động mạch thắt lưng đều cho một  nhánh lưng , và nhánh này lại cho một  nhánh tủy sống  đi vào ống sống qua lỗ gian đốt, cấp máu cho tủy sống và màng tủy. Tắc các động mạch này có thể gây hội chứng đuôi ngựa.
+1.2. Tĩnh mạch chủ và Hệ tĩnh mạch đơn
+Câu 16
+Tĩnh mạch chủ trên (SVC) được hình thành bởi sự hợp lại của hai tĩnh mạch nào?
+A. Tĩnh mạch cảnh trong phải và tĩnh mạch dưới đòn phải.
+B. Tĩnh mạch đơn và tĩnh mạch bán đơn.
+C. Tĩnh mạch cánh tay đầu phải và tĩnh mạch cánh tay đầu trái.
+D. Tĩnh mạch ngực trong phải và tĩnh mạch ngực trong trái.
+Đáp án: C
+Giải thích: Tĩnh mạch chủ trên là thân tĩnh mạch lớn thu máu từ đầu, cổ, chi trên và thành ngực. Nó được hình thành bởi sự hợp lại của tĩnh mạch cánh tay đầu phải và tĩnh mạch cánh tay đầu trái. Vị trí hợp lưu này nằm ở phía sau bờ dưới của sụn sườn thứ nhất bên phải. Mỗi tĩnh mạch cánh tay đầu lại được hình thành từ sự hợp nhất của tĩnh mạch cảnh trong và tĩnh mạch dưới đòn cùng bên.
+Câu 17
+Tĩnh mạch cánh tay đầu trái có đặc điểm giải phẫu quan trọng nào so với tĩnh mạch cánh tay đầu phải?
+A. Ngắn hơn và đi thẳng đứng.
+B. Dài hơn và đi ngang qua đường giữa, sau cán ức.
+C. Không nhận máu từ tĩnh mạch giáp dưới.
+D. Hợp với tĩnh mạch đơn để tạo thành tĩnh mạch chủ trên.
+Đáp án: B
+Giải thích: Do tĩnh mạch chủ trên nằm ở bên phải của trung thất trên, tĩnh mạch cánh tay đầu trái phải đi một quãng đường dài hơn để đến được điểm hợp lưu. Nó bắt đầu từ sau đầu ức của xương đòn trái, sau đó đi ngang sang phải và hơi chếch xuống dưới, bắt chéo phía sau cán ức để hợp với tĩnh mạch cánh tay đầu phải. Ngược lại, tĩnh mạch cánh tay đầu phải ngắn hơn và đi gần như thẳng đứng xuống. Đặc điểm này làm cho tĩnh mạch cánh tay đầu trái dễ bị tổn thương hơn trong các chấn thương hoặc phẫu thuật vùng cổ và ngực trên. Ở trẻ sơ sinh, nó còn có thể nhô lên trên bờ trên cán ức, khiến nó ít được bảo vệ hơn.
+Câu 18
+Tĩnh mạch đơn đổ vào cấu trúc nào sau đây?
+A. Trực tiếp vào tâm nhĩ phải.
+B. Tĩnh mạch chủ dưới.
+C. Tĩnh mạch cánh tay đầu phải.
+D. Mặt sau của tĩnh mạch chủ trên.
+Đáp án: D
+Giải thích: Tĩnh mạch đơn là tĩnh mạch chính của hệ thống tĩnh mạch đơn, chạy dọc bên phải cột sống trong trung thất sau. Sau khi nhận máu từ các tĩnh mạch gian sườn sau phải, tĩnh mạch bán đơn và bán đơn phụ, nó đi lên đến ngang mức đốt sống ngực IV. Tại đây, nó uốn cong ra trước, vòng qua trên cuống phổi phải để tạo thành cung tĩnh mạch đơn và đổ vào mặt sau của tĩnh mạch chủ trên, ngay trước khi tĩnh mạch chủ trên đi vào túi ngoại tâm mạc.
+Câu 19
+Hệ tĩnh mạch đơn đóng vai trò là một kênh tuần hoàn bên quan trọng trong trường hợp tắc nghẽn mạch máu nào?
+A. Động mạch chủ bụng
+B. Tĩnh mạch cửa
+C. Tĩnh mạch chủ dưới
+D. Tĩnh mạch chủ trên
+Đáp án: C
+Giải thích: Hệ tĩnh mạch đơn (gồm tĩnh mạch đơn, bán đơn, và bán đơn phụ) tạo thành một chuỗi tĩnh mạch dọc hai bên cột sống, nối liền các tĩnh mạch ở vùng chậu và bụng (qua các tĩnh mạch thắt lưng lên) với tĩnh mạch chủ trên ở ngực. Chức năng quan trọng của hệ thống này là vai trò của một kênh tuần hoàn bên. Khi tĩnh mạch chủ dưới (IVC) bị tắc nghẽn, máu từ phần dưới cơ thể không thể trở về tim qua đường chính. Thay vào đó, máu sẽ chảy ngược vào các tĩnh mạch thắt lưng, vào hệ tĩnh mạch đơn, rồi đi lên và đổ vào tĩnh mạch chủ trên, qua đó đi vòng qua chỗ tắc để về tim.
+Câu 20
+Tĩnh mạch bán đơn thường bắt chéo cột sống để đổ vào tĩnh mạch đơn ở ngang mức đốt sống nào?
+A. Đốt sống ngực VII (T7)
+B. Đốt sống ngực VIII (T8)
+C. Đốt sống ngực IX (T9)
+D. Đốt sống ngực X (T10)
+Đáp án: C
+Giải thích: Tĩnh mạch bán đơn (hay tĩnh mạch bán đơn dưới) chạy lên ở bên trái cột sống trong trung thất sau. Khi lên đến ngang mức đốt sống ngực IX (T9), nó thường đi ngang sang phải, bắt chéo sau động mạch chủ ngực, thực quản và ống ngực, để đổ vào tĩnh mạch đơn. Tĩnh mạch bán đơn phụ (hay bán đơn trên) thường đổ vào tĩnh mạch đơn ở mức cao hơn, khoảng T8.
+Câu 21
+Tĩnh mạch chủ dưới (IVC) được hình thành bởi sự hợp lại của hai tĩnh mạch chậu chung ở ngang mức đốt sống nào?
+A. L3
+B. L4
+C. L5
+D. S1
+Đáp án: C
+Giải thích: Tĩnh mạch chủ dưới là tĩnh mạch lớn nhất cơ thể, thu máu từ tất cả các cấu trúc dưới cơ hoành. Nó được tạo nên khi hai tĩnh mạch chậu chung (phải và trái) hợp lại với nhau. Vị trí hợp lưu này nằm ở ngang mức đốt sống thắt lưng V (L5), ngay bên phải đường giữa và hơi thấp hơn so với chỗ chẽ đôi của động mạch chủ (L4).
+Câu 22
+Cấu trúc nào sau đây KHÔNG bắt chéo mặt trước của tĩnh mạch chủ dưới trong ổ bụng?
+A. Động mạch sinh dục phải
+B. Phần ngang của tá tràng
+C. Đầu tụy
+D. Trụ trái cơ hoành
+Đáp án: D
+Giải thích: Tĩnh mạch chủ dưới trên đường đi lên trong ổ bụng có rất nhiều cấu trúc quan trọng bắt chéo ở mặt trước. Các cấu trúc này bao gồm (từ dưới lên): động mạch chậu chung phải, mạc treo ruột non, động mạch sinh dục phải, phần ngang của tá tràng, đầu tụy, phần trên của tá tràng, ống mật, tĩnh mạch cửa và gan. Trụ trái cơ hoành là một cấu trúc cơ nằm ở phía sau và bên trái của động mạch chủ bụng, do đó không bắt chéo mặt trước của tĩnh mạch chủ dưới.
+Câu 23
+Đặc điểm nào sau đây là đúng về sự dẫn lưu của các tĩnh mạch sinh dục (tinh hoàn/buồng trứng)?
+A. Cả hai đều đổ vào tĩnh mạch chủ dưới.
+B. Cả hai đều đổ vào tĩnh mạch thận tương ứng.
+C. Tĩnh mạch sinh dục phải đổ vào tĩnh mạch chủ dưới, tĩnh mạch sinh dục trái đổ vào tĩnh mạch thận trái.
+D. Tĩnh mạch sinh dục trái đổ vào tĩnh mạch chủ dưới, tĩnh mạch sinh dục phải đổ vào tĩnh mạch thận phải.
+Đáp án: C
+Giải thích: Sự dẫn lưu của các tĩnh mạch sinh dục là một ví dụ điển hình về sự bất đối xứng trong hệ tĩnh mạch. Do tĩnh mạch chủ dưới nằm lệch về bên phải, tĩnh mạch sinh dục phải có đường đi ngắn hơn và đổ trực tiếp vào mặt trước của tĩnh mạch chủ dưới ở góc nhọn. Ngược lại,  tĩnh mạch sinh dục trái  đi lên cao hơn và đổ vào  tĩnh mạch thận trái  ở một góc gần như vuông. Sự bất đối xứng này có ý nghĩa lâm sàng, giải thích tại sao giãn tĩnh mạch thừng tinh phổ biến hơn ở bên trái. Áp lực trong tĩnh mạch thận trái cao hơn (do bị kẹp giữa động mạch chủ và động mạch mạc treo tràng trên) và góc đổ vuông góc cản trở dòng chảy, làm tăng nguy cơ ứ trệ máu ở tĩnh mạch sinh dục trái.
+Câu 24
+Tĩnh mạch chủ dưới xuyên qua cơ hoành ở lỗ tĩnh mạch chủ, ngang mức đốt sống nào?
+A. Đốt sống ngực VIII (T8)
+B. Đốt sống ngực IX (T9)
+C. Đốt sống ngực X (T10)
+D. Đốt sống ngực XII (T12)
+Đáp án: A
+Giải thích:
+Cơ hoành có ba lỗ lớn cho các cấu trúc đi qua giữa ngực và bụng. Thứ tự và vị trí của các lỗ này từ trước ra sau và từ trên xuống dưới là:
+Lỗ tĩnh mạch chủ:  Nằm trong gân trung tâm, cho tĩnh mạch chủ dưới đi qua ở ngang mức  đốt sống ngực VIII (T8) .
+Lỗ thực quản:  Nằm trong phần cơ của trụ phải, cho thực quản và các thân thần kinh lang thang đi qua ở ngang mức đốt sống ngực X (T10).
+Lỗ động mạch chủ:  Nằm sau nhất, giữa hai trụ cơ hoành, cho động mạch chủ, ống ngực và tĩnh mạch đơn đi qua ở ngang mức đốt sống ngực XII (T12).
+Câu 25
+Tĩnh mạch gian sườn trên trái thường đổ vào đâu?
+A. Tĩnh mạch đơn
+B. Tĩnh mạch bán đơn
+C. Tĩnh mạch cánh tay đầu trái
+D. Tĩnh mạch chủ trên
+Đáp án: C
+Giải thích: Tĩnh mạch gian sườn trên trái là tĩnh mạch thu máu từ các khoang gian sườn sau thứ 2, 3 và đôi khi là thứ 4 ở bên trái. Nó đi lên, vắt qua cung động mạch chủ (nằm giữa thần kinh lang thang trái và thần kinh hoành trái) và đổ vào tĩnh mạch cánh tay đầu trái. Nó cũng thường có một nhánh nối với tĩnh mạch bán đơn phụ ở phía dưới.
+1.3. Hệ tĩnh mạch cửa
+Câu 26
+Tĩnh mạch cửa được định nghĩa là một tĩnh mạch gánh vì lý do nào sau đây?
+A. Nó dẫn máu giàu oxy đến gan.
+B. Nó nằm giữa hai mạng lưới mao mạch.
+C. Nó là tĩnh mạch lớn trong ổ bụng.
+D. Nó không có van.
+Đáp án: B
+Giải thích: Một hệ thống tĩnh mạch cửa (hay tĩnh mạch gánh) được định nghĩa là một hệ thống mạch máu trong đó máu từ một mạng lưới mao mạch được thu thập vào một tĩnh mạch lớn (tĩnh mạch cửa), sau đó tĩnh mạch này lại chia thành một mạng lưới mao mạch thứ hai trước khi máu trở về tuần hoàn hệ thống. Trong trường hợp hệ tĩnh mạch cửa gan, máu từ mạng mao mạch của ống tiêu hóa (dạ dày, ruột), lách, tụy được thu thập vào tĩnh mạch cửa. Tĩnh mạch cửa sau đó đi vào gan và chia thành mạng mao mạch thứ hai là các xoang gan. Từ đây, máu mới được tập trung vào các tĩnh mạch gan rồi đổ về tĩnh mạch chủ dưới. Do đó, nó nằm giữa hai mạng mao mạch.
+A sai:  Tĩnh mạch cửa dẫn máu tĩnh mạch, nghèo oxy nhưng giàu chất dinh dưỡng. Động mạch gan mới là mạch dẫn máu giàu oxy đến gan.
+C sai:  Tĩnh mạch chủ dưới lớn hơn tĩnh mạch cửa.
+D sai:  Mặc dù tĩnh mạch cửa và các nhánh của nó thường không có van, đây không phải là lý do định nghĩa nó là một tĩnh mạch gánh.
+Câu 27
+Tĩnh mạch cửa được hình thành bởi sự hợp lại của hai tĩnh mạch nào và ở vị trí nào?
+A. Tĩnh mạch lách và tĩnh mạch mạc treo tràng dưới, sau đầu tụy.
+B. Tĩnh mạch lách và tĩnh mạch mạc treo tràng trên, sau cổ tụy.
+C. Tĩnh mạch mạc treo tràng trên và tĩnh mạch mạc treo tràng dưới, sau thân tụy.
+D. Tĩnh mạch thận trái và tĩnh mạch lách, trước động mạch chủ bụng.
+Đáp án: B
+Giải thích:
+Tĩnh mạch cửa được hình thành bởi sự hợp lưu của tĩnh mạch lách và tĩnh mạch mạc treo tràng trên (SMV). Vị trí hợp lưu này là một mốc giải phẫu quan trọng, nằm ở phía sau cổ của tuyến tụy, ngang mức đốt sống thắt lưng II (L2). Tĩnh mạch mạc treo tràng dưới thường đổ vào tĩnh mạch lách trước khi tĩnh mạch lách hợp với SMV.
+Câu 28
+Trong dây chằng gan-tá tràng (bờ tự do của mạc nối nhỏ), tĩnh mạch cửa có liên quan như thế nào với ống mật chủ và động mạch gan riêng?
+A. Nằm trước ống mật chủ và động mạch gan riêng.
+B. Nằm sau ống mật chủ và động mạch gan riêng.
+C. Nằm giữa ống mật chủ (trước-phải) và động mạch gan riêng (trước-trái).
+D. Nằm trước-phải, trong khi ống mật chủ và động mạch gan riêng nằm sau-trái.
+Đáp án: B
+Giải thích: Dây chằng gan-tá tràng chứa bộ ba cửa. Trong bộ ba này, các cấu trúc được sắp xếp một cách nhất quán:
+Tĩnh mạch cửa:  Nằm ở vị trí  sau cùng .
+Ống mật chủ:  Nằm ở vị trí trước và bên phải.
+Động mạch gan riêng: Nằm ở vị trí trước và bên trái.
+Tĩnh mạch cửa nằm sau cả ống mật chủ và động mạch gan riêng. Mối liên quan này rất quan trọng trong phẫu thuật gan mật, đặc biệt là trong thủ thuật Pringle (kẹp dây chằng gan-tá tràng để kiểm soát chảy máu từ gan).
+Câu 29
+Tĩnh mạch nào sau đây KHÔNG phải là nhánh đổ trực tiếp vào thân tĩnh mạch cửa?
+A. Tĩnh mạch vị trái
+B. Tĩnh mạch vị phải
+C. Tĩnh mạch túi mật
+D. Tĩnh mạch mạc treo tràng dưới
+Đáp án: D
+Giải thích: Các nhánh chính đổ vào tĩnh mạch cửa bao gồm tĩnh mạch lách và tĩnh mạch mạc treo tràng trên (là các tĩnh mạch tạo nên nó). Ngoài ra, các nhánh nhỏ hơn đổ trực tiếp vào thân tĩnh mạch cửa sau khi nó được hình thành bao gồm tĩnh mạch vị phải và trái, tĩnh mạch túi mật, và các tĩnh mạch cạnh rốn.
+Tĩnh mạch mạc treo tràng dưới (IMV)  thường không đổ trực tiếp vào tĩnh mạch cửa. Trong đa số trường hợp, IMV đổ vào  tĩnh mạch lách , hoặc đôi khi đổ vào chỗ hợp lưu của tĩnh mạch lách và SMV, hoặc đổ vào SMV.
+Câu 30
+Chức năng chính của hệ tĩnh mạch cửa là gì?
+A. Dẫn máu giàu CO2 từ các tạng tiêu hóa về tim.
+B. Dẫn máu giàu chất dinh dưỡng và các chất được hấp thu từ ruột đến gan để chuyển hóa.
+C. Cung cấp oxy cho nhu mô gan.
+D. Tạo ra một đường đi phụ khi tĩnh mạch chủ dưới bị tắc.
+Đáp án: B
+Giải thích:
+Sự tồn tại của hệ tĩnh mạch cửa có một mục đích sinh lý vô cùng quan trọng. Thay vì đổ thẳng về tuần hoàn hệ thống, máu từ dạ dày, ruột, lách và tụy được gom về tĩnh mạch cửa để đưa đến gan. Điều này đảm bảo rằng tất cả các chất dinh dưỡng (glucose, acid amin, acid béo), thuốc, và cả các độc tố được hấp thu từ ống tiêu hóa đều phải đi qua gan đầu tiên. Tại gan, các chất này sẽ được chuyển hóa, dự trữ, hoặc giải độc trước khi được đưa vào tuần hoàn chung của cơ thể. Quá trình này được gọi là "chuyển hóa qua gan lần đầu".
+A sai:  Mặc dù máu là máu tĩnh mạch, chức năng chính không chỉ là dẫn CO2.
+C sai:  Việc cung cấp oxy cho gan chủ yếu do động mạch gan đảm nhiệm (cung cấp khoảng 25% lưu lượng máu nhưng 50% oxy).
+D sai:  Hệ tĩnh mạch đơn mới là đường đi phụ chính khi tĩnh mạch chủ dưới bị tắc.
+Phần 2: Ca lâm sàng và Ứng dụng 
+2.1. Bệnh lý Động mạch chủ và các Động mạch khác
+Câu 31
+Một bệnh nhân nam 65 tuổi, có tiền sử tăng huyết áp không kiểm soát, được đưa vào cấp cứu vì đột ngột đau ngực dữ dội, đau như xé, lan ra sau lưng. Khám lâm sàng thấy huyết áp tay phải là 180/100 mmHg, huyết áp tay trái là 130/70 mmHg. Chẩn đoán có khả năng nhất là gì?
+A. Nhồi máu cơ tim cấp
+B. Thuyên tắc phổi
+C. Lóc tách động mạch chủ
+D. Phình động mạch chủ bụng vỡ
+Đáp án: C
+Giải thích: Bệnh cảnh lâm sàng này rất điển hình cho lóc tách động mạch chủ cấp. Các đặc điểm gợi ý chính bao gồm:
+Đau đột ngột, dữ dội, như xé:  Đây là triệu chứng kinh điển, khác với cảm giác đè nặng của nhồi máu cơ tim.
+Lan ra sau lưng:  Gợi ý lóc tách lan xuống động mạch chủ ngực và bụng.
+Tiền sử tăng huyết áp không kiểm soát:  Là yếu tố nguy cơ hàng đầu của lóc tách động mạch chủ.
+Chênh lệch huyết áp hai tay > 20 mmHg:  Đây là dấu hiệu rất đặc hiệu, xảy ra khi lòng giả của lóc tách chèn ép hoặc làm hẹp lòng động mạch dưới đòn ở một bên (thường là bên trái), gây giảm tưới máu và huyết áp ở tay bên đó.
+A sai:  Nhồi máu cơ tim thường đau kiểu đè nặng, có thể lan lên vai, cổ, tay trái nhưng ít khi có chênh lệch huyết áp hai tay rõ rệt như vậy.
+B sai:  Thuyên tắc phổi gây đau ngực kiểu màng phổi (đau tăng khi hít sâu) và khó thở là chủ yếu.
+D sai:  Phình động mạch chủ bụng vỡ thường gây đau bụng, đau lưng và tụt huyết áp, sốc, ít khi gây đau ngực và chênh lệch huyết áp hai tay.
+Câu 32
+Bệnh nhân ở câu 31 được chụp CT ngực có tiêm thuốc cản quang. Kết quả cho thấy có một dải nội mạc bóc tách bắt đầu từ ngay trên van động mạch chủ, lan dọc theo cung động mạch chủ và động mạch chủ xuống. Theo phân loại Stanford, đây là lóc tách loại nào và hướng xử trí ban đầu phù hợp nhất là gì?
+A. Stanford A, điều trị nội khoa hạ áp tích cực.
+B. Stanford A, phẫu thuật cấp cứu.
+C. Stanford B, phẫu thuật cấp cứu.
+D. Stanford B, điều trị nội khoa hạ áp tích cực.
+Đáp án: B
+Giải thích: Phân loại Stanford là hệ thống phân loại lóc tách động mạch chủ được sử dụng rộng rãi nhất trong lâm sàng, dựa trên việc tổn thương có liên quan đến động mạch chủ lên hay không.
+Stanford A:  Bất kỳ lóc tách nào có liên quan đến động mạch chủ lên (đoạn từ van động mạch chủ đến nguyên ủy thân động mạch cánh tay đầu), bất kể vị trí vết rách nội mạc ban đầu ở đâu.
+Stanford B:  Lóc tách chỉ giới hạn ở động mạch chủ xuống (bắt đầu từ sau nguyên ủy động mạch dưới đòn trái) và không lan ngược dòng vào cung hoặc động mạch chủ lên.
+Trong trường hợp này, lóc tách bắt đầu từ động mạch chủ lên, do đó được phân loại là Stanford A.
+Lóc tách Stanford A là một cấp cứu ngoại khoa tuyệt đối vì có nguy cơ rất cao gây ra các biến chứng tử vong như:
+Vỡ vào khoang màng ngoài tim gây chèn ép tim cấp.
+Hở van động mạch chủ cấp gây suy tim cấp.
+Lóc tách vào động mạch vành gây nhồi máu cơ tim.
+Lóc tách vào các nhánh lên não gây đột quỵ.
+Do đó, hướng xử trí ban đầu và tiên quyết là phẫu thuật cấp cứu để thay thế đoạn động mạch chủ lên bị lóc tách, sửa chữa van động mạch chủ nếu cần. Điều trị nội khoa hạ áp chỉ là biện pháp tạm thời trong khi chờ phẫu thuật. Lóc tách Stanford B không biến chứng mới có thể được điều trị nội khoa ban đầu.
+Câu 33
+Một bệnh nhân bị lóc tách động mạch chủ Stanford B. Lòng giả của lóc tách lan xuống và làm tắc hoàn toàn các động mạch thắt lưng. Bệnh nhân có nguy cơ cao bị biến chứng nào sau đây?
+A. Nhồi máu cơ tim
+B. Suy thận cấp
+C. Hội chứng đuôi ngựa 
+D. Viêm tụy cấp
+Đáp án: C
+Giải thích: Các động mạch thắt lưng, là các nhánh của động mạch chủ bụng, có vai trò quan trọng trong việc cấp máu cho thành bụng sau và đặc biệt là tủy sống. Mỗi động mạch thắt lưng cho một nhánh tủy sống đi vào ống sống. Nhánh tủy sống của động mạch thắt lưng thứ nhất cấp máu cho đoạn tận cùng của tủy sống, trong khi các nhánh khác cấp máu cho các rễ thần kinh của  đuôi ngựa  .
+Khi lóc tách động mạch chủ làm tắc các động mạch thắt lưng, nguồn cấp máu cho đuôi ngựa sẽ bị gián đoạn, gây ra thiếu máu cục bộ. Tình trạng này dẫn đến hội chứng đuôi ngựa, biểu hiện bằng rối loạn chức năng vận động và cảm giác ở hai chi dưới, rối loạn chức năng cơ tròn (tiểu tiện, đại tiện không tự chủ) và mất cảm giác vùng yên ngựa.
+A sai:  Nhồi máu cơ tim là biến chứng của lóc tách Stanford A khi lan vào động mạch vành.
+B sai:  Suy thận cấp xảy ra khi lóc tách làm tắc động mạch thận.
+D sai:  Viêm tụy cấp do thiếu máu là một biến chứng có thể xảy ra nếu lóc tách làm tắc các nhánh cấp máu cho tụy (từ động mạch thân tạng hoặc mạc treo tràng trên), nhưng hội chứng đuôi ngựa là biến chứng trực tiếp và đặc trưng hơn của việc tắc các động mạch thắt lưng.
+Câu 34
+Một bệnh nhân 30 tuổi được chẩn đoán hẹp eo động mạch chủ. Khám lâm sàng thấy mạch bẹn yếu, huyết áp tay cao. Trên phim X-quang ngực, dấu hiệu "khuyết bờ dưới các xương sườn" (rib notching) được ghi nhận. Dấu hiệu này được giải thích do sự giãn to của các động mạch nào sau đây?
+A. Động mạch ngực trong
+B. Động mạch gian sườn trước
+C. Động mạch gian sườn sau
+D. Động mạch cơ hoành
+Đáp án: C
+Giải thích:
+Hẹp eo động mạch chủ là tình trạng lòng động mạch chủ bị hẹp bẩm sinh, thường ở vị trí eo động mạch chủ (ngay sau nguyên ủy động mạch dưới đòn trái). Tình trạng này gây cản trở dòng máu đến phần dưới cơ thể. Để bù trừ, cơ thể phát triển một hệ thống tuần hoàn bên phong phú. Máu từ phần động mạch chủ trên chỗ hẹp sẽ đi vào các nhánh của động mạch dưới đòn (như động mạch ngực trong), sau đó đi vào các  động mạch gian sườn sau . Các động mạch gian sườn sau này sẽ giãn to ra, chảy ngược dòng và đổ vào động mạch chủ ngực ở dưới chỗ hẹp, qua đó cấp máu cho phần dưới cơ thể.
+Các động mạch gian sườn sau giãn to và ngoằn ngoèo sẽ đè vào bờ dưới của các xương sườn (nơi có rãnh sườn), gây bào mòn xương và tạo ra hình ảnh "khuyết sườn" hay "dấu hiệu Roesler" trên phim X-quang. Dấu hiệu này thường thấy ở các xương sườn 3 đến 8.
+A và B sai:  Động mạch ngực trong và các nhánh gian sườn trước của nó cũng tham gia vào vòng nối, nhưng chính các động mạch gian sườn sau chạy trong rãnh sườn mới là nguyên nhân trực tiếp gây khuyết xương.
+Câu 35
+Một trẻ sơ sinh 10 ngày tuổi có biểu hiện khó thở, bú kém, da tái nhợt. Siêu âm tim chẩn đoán hẹp eo động mạch chủ nặng, loại "trước ống động mạch". Tình trạng của trẻ xấu đi nhanh chóng có thể liên quan đến sự kiện sinh lý nào sau đây?
+A. Sự đóng của lỗ bầu dục 
+B. Sự đóng của ống động mạch 
+C. Sự phát triển tuần hoàn bàng hệ.
+D. Sự phì đại thất trái.
+Đáp án: B
+Giải thích: Trong thời kỳ bào thai, ống động mạch là một shunt sinh lý nối động mạch phổi với động mạch chủ xuống, cho phép máu từ thất phải đi vòng qua phổi (chưa hoạt động) để vào tuần hoàn hệ thống. Ở trẻ bị hẹp eo động mạch chủ loại "trước ống", ống động mạch đóng vai trò sống còn: nó cung cấp máu từ động mạch phổi đến động mạch chủ xuống, qua đó tưới máu cho phần dưới cơ thể.
+Sau khi sinh, ống động mạch sẽ đóng lại về mặt sinh lý trong vài ngày đầu đời. Ở trẻ bị hẹp eo nặng, khi ống động mạch đóng lại, nguồn cung cấp máu chính cho phần dưới cơ thể bị cắt đứt đột ngột. Điều này dẫn đến suy tuần hoàn cấp, sốc, toan chuyển hóa và suy đa tạng, biểu hiện bằng các triệu chứng như khó thở, bú kém, da tái nhợt. Do đó, việc duy trì mở ống động mạch bằng Prostaglandin E1 là một biện pháp cấp cứu quan trọng cho những trẻ này trong khi chờ phẫu thuật.
+Câu 36
+Một bệnh nhân nữ 45 tuổi đến khám vì khó nuốt tăng dần. Chụp X-quang thực quản có uống Barium cho thấy một hình ảnh ấn lõm từ phía sau vào thực quản. Chụp CT-Angio xác định bệnh nhân có một bất thường bẩm sinh của cung động mạch chủ. Bất thường nào sau đây có khả năng gây ra triệu chứng trên nhất?
+A. Cung động mạch chủ đôi 
+B. Động mạch dưới đòn phải có nguyên ủy bất thường 
+C. Hẹp eo động mạch chủ
+D. Thân chung động mạch cánh tay đầu và động mạch cảnh chung trái
+Đáp án: B
+Giải thích: Động mạch dưới đòn phải có nguyên ủy bất thường, còn gọi là Arteria Lusoria, là bất thường phổ biến nhất của cung động mạch chủ (tỷ lệ ~1%). Trong biến thể này, thay vì xuất phát từ thân động mạch cánh tay đầu, động mạch dưới đòn phải lại xuất phát như là nhánh thứ tư (nhánh cuối cùng) từ cung động mạch chủ, ở vị trí sau động mạch dưới đòn trái. Để đi đến cánh tay phải, nó phải băng qua đường giữa. Trong khoảng 80% các trường hợp, nó đi  phía sau thực quản . Đường đi bất thường này có thể chèn ép vào thực quản, gây ra triệu chứng khó nuốt, được gọi là  dysphagia lusoria . Hình ảnh ấn lõm vào thực quản từ phía sau trên phim Barium là dấu hiệu kinh điển.
+A sai:  Cung động mạch chủ đôi tạo thành một vòng mạch hoàn chỉnh bao quanh cả khí quản và thực quản, thường gây ra các triệu chứng hô hấp (thở rít) và khó nuốt từ khi còn nhỏ.
+C sai:  Hẹp eo động mạch chủ gây ra các vấn đề về huyết động (tăng huyết áp, suy tim) chứ không gây chèn ép thực quản.
+D sai:  Đây là một biến thể thường gặp và không gây triệu chứng.
+Câu 37
+Một bệnh nhân bị tai nạn giao thông, chấn thương giảm tốc mạnh. Phim CT ngực cho thấy một khối tụ máu lớn ở trung thất trên. Vị trí nào của động mạch chủ có nguy cơ bị vỡ cao nhất trong loại chấn thương này?
+A. Đoạn giữa của động mạch chủ lên
+B. Eo động mạch chủ 
+C. Đoạn giữa của động mạch chủ bụng
+D. Chỗ chẽ đôi động mạch chủ
+Đáp án: B
+Giải thích: Trong chấn thương giảm tốc đột ngột (ví dụ, tai nạn xe hơi, ngã từ trên cao), các bộ phận khác nhau của cơ thể và các cơ quan bên trong dừng lại ở những thời điểm khác nhau, tạo ra lực xé cực lớn. Động mạch chủ có những điểm tương đối cố định và những đoạn tương đối di động. Lực xé lớn nhất xảy ra tại các điểm chuyển tiếp giữa hai loại đoạn này. Các vị trí cố định của động mạch chủ ngực bao gồm: van động mạch chủ, eo động mạch chủ (nơi được cố định bởi dây chằng động mạch và các động mạch gian sườn), và lỗ động mạch chủ của cơ hoành.
+Eo động mạch chủ, nằm ngay sau nguyên ủy động mạch dưới đòn trái, là nơi cung động mạch chủ (tương đối di động) chuyển tiếp thành động mạch chủ xuống (tương đối cố định bởi các động mạch gian sườn). Đây là vị trí dễ bị tổn thương nhất (chiếm >90% các trường hợp vỡ động mạch chủ do chấn thương), gây ra rách hoặc vỡ hoàn toàn động mạch chủ.
+Câu 38
+Trong trường hợp hẹp eo động mạch chủ, nếu dấu hiệu khuyết sườn chỉ xuất hiện ở bên phải, vị trí hẹp có khả năng nhất là ở đâu?
+A. Trước nguyên ủy thân động mạch cánh tay đầu.
+B. Giữa thân động mạch cánh tay đầu và động mạch cảnh chung trái.
+C. Giữa động mạch cảnh chung trái và động mạch dưới đòn trái.
+D. Sau nguyên ủy động mạch dưới đòn trái.
+Đáp án: C
+Giải thích: Dấu hiệu khuyết sườn là do sự giãn nở của các động mạch gian sườn sau, vốn là các nhánh nối từ động mạch dưới đòn. Tuần hoàn bàng hệ này chỉ phát triển khi động mạch dưới đòn xuất phát từ trước chỗ hẹp.
+Nếu chỗ hẹp nằm  giữa động mạch cảnh chung trái và động mạch dưới đòn trái , thì động mạch dưới đòn phải (xuất phát từ thân cánh tay đầu) nằm trước chỗ hẹp, trong khi động mạch dưới đòn trái nằm ngay tại hoặc sau chỗ hẹp. Do đó, tuần hoàn bàng hệ qua các động mạch gian sườn chỉ có thể phát triển ở bên phải, dẫn đến khuyết sườn một bên phải.
+A và B sai:  Nếu hẹp ở trước hoặc giữa thân cánh tay đầu và ĐM cảnh chung trái, cả hai động mạch dưới đòn đều nằm sau chỗ hẹp, nên sẽ không có khuyết sườn hoặc có thể có các vòng nối khác phức tạp hơn.
+D sai:  Đây là vị trí hẹp eo kinh điển. Cả hai động mạch dưới đòn đều nằm trước chỗ hẹp, do đó tuần hoàn bàng hệ sẽ phát triển ở cả hai bên, gây ra khuyết sườn hai bên.
+Câu 39
+Một bất thường nguyên ủy mạch máu lớn có thể tạo thành một vòng mạch xung quanh khí quản và thực quản, gây khó nuốt là:
+A. Động mạch đốt sống trái có nguyên ủy từ cung động mạch chủ.
+B. Một nguyên ủy chung của thân động mạch cánh tay đầu và động mạch cảnh chung trái.
+C. Động mạch dưới đòn phải có nguyên ủy từ phần xa của cung động mạch chủ.
+D. Cung động mạch chủ quay sang phải.
+Đáp án: C
+Giải thích: Bất thường này chính là động mạch dưới đòn phải có nguyên ủy bất thường đã được đề cập ở câu 36. Khi động mạch dưới đòn phải xuất phát từ phần xa của cung động mạch chủ (sau động mạch dưới đòn trái), nó phải đi sang phải để cấp máu cho cánh tay phải. Đường đi phổ biến nhất của nó là vòng ra sau thực quản. Cùng với cung động mạch chủ ở phía trước và bên trái, động mạch cảnh chung trái và thân động mạch cánh tay đầu (nếu có), nó tạo thành một vòng mạch không hoàn toàn nhưng đủ để chèn ép khí quản và thực quản, có thể gây khó nuốt hoặc các triệu chứng hô hấp.
+A và B sai:  Đây là các biến thể thường gặp và thường không gây triệu chứng chèn ép.
+D sai:  Cung động mạch chủ quay sang phải có thể không có triệu chứng hoặc kết hợp với các bất thường khác, nhưng bản thân nó không tạo ra vòng mạch chèn ép theo cách này.
+Câu 40
+Động mạch Adamkiewicz (động mạch tủy sống lớn) là một nhánh tủy sống quan trọng cấp máu cho đoạn tủy ngực-thắt lưng. Nó thường xuất phát từ động mạch nào sau đây?
+A. Động mạch gian sườn sau hoặc động mạch thắt lưng bên trái.
+B. Động mạch gian sườn sau hoặc động mạch thắt lưng bên phải.
+C. Động mạch dưới sườn phải.
+D. Động mạch hoành trên.
+Đáp án: A
+Giải thích: Động mạch Adamkiewicz là nhánh tủy sống lớn nhất, cung cấp nguồn máu chủ yếu cho 2/3 dưới của tủy sống. Việc xác định và bảo tồn động mạch này là cực kỳ quan trọng trong phẫu thuật động mạch chủ ngực-bụng để tránh liệt hai chi dưới. Mặc dù có nhiều biến thể, nó thường xuất phát từ một động mạch gian sườn sau hoặc động mạch thắt lưng trên ở bên trái (khoảng 75-85% các trường hợp), điển hình là ở các mức từ T9 đến L2. Các động mạch gian sườn sau và động mạch thắt lưng là các nhánh của động mạch chủ ngực và động mạch chủ bụng.
+Câu 41
+Phân loại DeBakey cho lóc tách động mạch chủ dựa trên tiêu chí nào?
+A. Chỉ dựa vào việc có hay không có sự liên quan của động mạch chủ lên.
+B. Dựa vào vị trí vết rách nội mạc và mức độ lan rộng của lóc tách.
+C. Chỉ dựa vào thời gian khởi phát triệu chứng (cấp tính hay mạn tính).
+D. Dựa vào việc có hay không có huyết khối trong lòng giả.
+Đáp án: B
+Giải thích: Hệ thống phân loại DeBakey, ra đời trước Stanford, phân loại lóc tách động mạch chủ dựa trên cả hai yếu tố: vị trí của vết rách nội mạc nguyên ủy và mức độ lan rộng của khối máu tụ bóc tách.
+Type I:  Vết rách ở động mạch chủ lên, và lóc tách lan rộng xuống ít nhất là cung động mạch chủ và thường là cả động mạch chủ xuống.
+Type II:  Vết rách ở động mạch chủ lên, và lóc tách chỉ giới hạn ở động mạch chủ lên.
+Type III: Vết rách ở động mạch chủ xuống (sau động mạch dưới đòn trái), và lóc tách lan xuống dưới (IIIa: chỉ ở ngực; IIIb: lan xuống bụng).
+Cả Type I và II của DeBakey đều tương đương với Stanford A. Type III của DeBakey tương đương với Stanford B.
+Câu 42
+Một bệnh nhân nam 25 tuổi, cao, gầy, có ngón tay và ngón chân dài, được chẩn đoán mắc Hội chứng Marfan. Bệnh nhân này có nguy cơ cao bị biến chứng tim mạch nào sau đây nhất?
+A. Hẹp van hai lá
+B. Lóc tách động mạch chủ Stanford A
+C. Bệnh động mạch vành sớm
+D. Tăng áp động mạch phổi nguyên phát
+Đáp án: B
+Giải thích:
+Hội chứng Marfan là một bệnh lý di truyền của mô liên kết, gây ra bởi đột biến gen FBN1 mã hóa cho protein fibrillin-1. Fibrillin-1 là thành phần quan trọng của các vi sợi đàn hồi trong thành động mạch chủ. Sự thiếu hụt này làm cho thành động mạch chủ yếu đi, dễ bị giãn (phình) và lóc tách. Vị trí bị ảnh hưởng nặng nề nhất là  gốc động mạch chủ và động mạch chủ lên . Do đó, bệnh nhân Marfan có nguy cơ rất cao bị phình gốc động mạch chủ và  lóc tách động mạch chủ Stanford A . Đây là nguyên nhân gây tử vong hàng đầu ở những bệnh nhân này nếu không được theo dõi và phẫu thuật phòng ngừa kịp thời.
+Câu 43
+Trên phim CT ngực của một bệnh nhân bị lóc tách động mạch chủ, dấu hiệu "mỏ chim" thường chỉ điểm cho cấu trúc nào?
+A. Lòng thật 
+B. Lòng giả 
+C. Huyết khối trong thành
+D. Vết rách nội mạc
+Đáp án: B
+Giải thích: Trong hình ảnh cắt lớp vi tính của lóc tách động mạch chủ, lòng giả và lòng thật có những đặc điểm hình thái riêng để phân biệt. Dấu hiệu "mỏ chim" là hình ảnh một vùng cản quang hình tam giác hoặc hình nêm cấp tính tại rìa của lòng giả, nơi máu bắt đầu tách lớp áo giữa ra khỏi thành động mạch. Dấu hiệu này được coi là đặc hiệu cho lòng giả và giúp xác định ranh giới của nó. Các đặc điểm khác của lòng giả bao gồm kích thước thường lớn hơn, có dấu hiệu mạng nhện, và có thể có huyết khối.
+Câu 44
+Một bệnh nhân được chẩn đoán hẹp eo động mạch chủ và có van động mạch chủ hai lá van. Sự kết hợp này làm tăng nguy cơ lâu dài của biến chứng nào sau đây?
+A. Viêm nội tâm mạc nhiễm khuẩn
+B. Thuyên tắc phổi
+C. Suy tim phải đơn thuần
+D. Hội chứng SVC
+Đáp án: A
+Giải thích: Hẹp eo động mạch chủ thường đi kèm với các dị tật tim bẩm sinh khác, trong đó phổ biến nhất là van động mạch chủ hai lá van (gặp ở 75-80% trường hợp). Cả hai tình trạng này đều tạo ra dòng máu chảy bất thường, rối loạn.
+Hẹp eo động mạch chủ:  Dòng máu phụt qua chỗ hẹp với vận tốc cao có thể làm tổn thương lớp nội mạc của động mạch chủ ngay sau chỗ hẹp.
+Van động mạch chủ hai lá van: Dòng máu qua van bị hẹp hoặc hở cũng gây tổn thương nội mạc van và thành động mạch chủ lên.
+Những vị trí nội mạc bị tổn thương này là nơi lý tưởng để vi khuẩn trong máu bám vào và phát triển, gây ra viêm nội tâm mạc nhiễm khuẩn. Do đó, bệnh nhân có sự kết hợp này cần được dự phòng kháng sinh trước các thủ thuật có nguy cơ gây nhiễm khuẩn huyết.
+Câu 45
+Dấu hiệu "hình số 3" trên phim X-quang ngực thẳng là một dấu hiệu kinh điển của bệnh lý nào?
+A. Phình động mạch chủ lên
+B. Lóc tách động mạch chủ
+C. Hẹp eo động mạch chủ
+D. Còn ống động mạch
+Đáp án: C
+Giải thích: Dấu hiệu "hình số 3" là một dấu hiệu X-quang kinh điển của hẹp eo động mạch chủ. Nó được tạo ra bởi bóng của cung động mạch chủ trên phim ngực thẳng.
+Cung trên của số 3:  Là do sự giãn của động mạch chủ lên và/hoặc động mạch dưới đòn trái ngay trước chỗ hẹp.
+Phần lõm vào ở giữa của số 3:  Là vị trí của chính eo động mạch chủ bị hẹp.
+Cung dưới của số 3: Là do sự giãn sau hẹp của động mạch chủ xuống.
+Khi bệnh nhân uống Barium, hình ảnh này sẽ tạo ra dấu hiệu "số 3 ngược" hay "dấu hiệu E" trên thực quản.
+Câu 46
+Một bệnh nhân nam 50 tuổi nhập viện vì đau bụng dữ dội. Chụp CT bụng phát hiện lóc tách động mạch chủ bụng lan vào động mạch mạc treo tràng trên (SMA). Biến chứng nguy hiểm nhất có thể xảy ra là gì?
+A. Suy thận cấp
+B. Liệt hai chi dưới
+C. Thiếu máu và hoại tử ruột
+D. Viêm túi mật cấp
+Đáp án: C
+Giải thích: Động mạch mạc treo tràng trên (SMA) là nguồn cấp máu chính cho toàn bộ ruột non (trừ phần đầu tá tràng) và một nửa bên phải của ruột già (manh tràng, đại tràng lên, 2/3 phải đại tràng ngang). Khi lóc tách động mạch chủ lan vào và làm hẹp hoặc tắc lòng SMA, lưu lượng máu đến các đoạn ruột này sẽ bị giảm sút nghiêm trọng. Tình trạng này dẫn đến  thiếu máu ruột cấp , một cấp cứu ngoại khoa bụng với tỷ lệ tử vong rất cao nếu không được can thiệp kịp thời. Thiếu máu kéo dài sẽ dẫn đến hoại tử ruột, thủng ruột và viêm phúc mạc.
+A sai:  Suy thận cấp xảy ra khi lóc tách lan vào động mạch thận.
+B sai:  Liệt hai chi dưới xảy ra khi thiếu máu tủy sống do tắc các động mạch gian sườn/thắt lưng.
+D sai:  Viêm túi mật cấp thường do sỏi, không liên quan trực tiếp đến tưới máu từ SMA.
+Câu 47
+Động mạch dưới sườn (subcostal artery) là nhánh của động mạch nào và đi cùng với thần kinh nào?
+A. Nhánh của động mạch chủ bụng, đi cùng thần kinh dưới sườn (T12).
+B. Nhánh của động mạch chủ ngực, đi cùng thần kinh dưới sườn (T12).
+C. Nhánh của động mạch chủ bụng, đi cùng thần kinh gian sườn XI.
+D. Nhánh của động mạch chủ ngực, đi cùng thần kinh gian sườn XI.
+Đáp án: B
+Giải thích: Đôi động mạch dưới sườn là đôi nhánh tận cùng (dưới cùng) của động mạch chủ ngực. Chúng không thuộc động mạch chủ bụng. Mỗi động mạch chạy bên dưới xương sườn 12, đi vào thành bụng cùng với  thần kinh dưới sườn , là nhánh trước của thần kinh sống ngực XII (T12). Chúng tham gia cấp máu cho thành bụng và tiếp nối với các động mạch khác như động mạch thượng vị trên và động mạch thắt lưng.
+Câu 48
+Trong phẫu thuật cắt bỏ thực quản, việc xác định và bảo tồn các nhánh thực quản từ động mạch chủ ngực là rất quan trọng. Các nhánh này có đặc điểm gì?
+A. Gồm 1-2 nhánh lớn, tách từ mặt trước động mạch chủ ngực.
+B. Gồm 4-5 nhánh nhỏ, tách từ mặt trước động mạch chủ ngực.
+C. Gồm 4-5 nhánh nhỏ, tách từ mặt sau động mạch chủ ngực.
+D. Gồm 1-2 nhánh lớn, tách từ động mạch thân tạng.
+Đáp án: B
+Giải thích: Thực quản đoạn ngực nhận máu từ nhiều nguồn, trong đó có các nhánh trực tiếp từ động mạch chủ ngực. Các nhánh này là những mạch máu nhỏ, thường có 4 hoặc 5 nhánh, tách ra từ mặt trước của động mạch chủ ngực và đi đến cấp máu cho thực quản. Việc thắt các nhánh này trong phẫu thuật là cần thiết, nhưng phải đảm bảo nguồn cấp máu còn lại từ các động mạch khác (như động mạch giáp dưới, động mạch vị trái) đủ để nuôi dưỡng đoạn thực quản còn lại, tránh nguy cơ hoại tử miệng nối.
+Câu 49
+Nhánh lưng của động mạch gian sườn sau cấp máu cho những cấu trúc nào?
+A. Chỉ cấp máu cho cơ gian sườn và da vùng ngực bên.
+B. Tủy sống, màng tủy, đốt sống, khối cơ cạnh cột sống và da vùng lưng.
+C. Cơ hoành và màng ngoài tim.
+D. Phế quản và các hạch bạch huyết trung thất.
+Đáp án: B
+Giải thích: Mỗi động mạch gian sườn sau, sau khi tách ra từ động mạch chủ, sẽ cho một nhánh lưng quan trọng chạy ra sau. Nhánh này lại chia nhỏ hơn:
+Nhánh tủy sống:  Đi qua lỗ gian đốt sống để cấp máu cho tủy sống, màng tủy và thân đốt sống.
+Nhánh cơ-bì:  Gồm nhánh bì giữa và nhánh bì bên, cấp máu cho khối cơ dựng sống (cơ cạnh cột sống) và vùng da phủ lên nó ở lưng.
+Do đó, nhánh lưng có vai trò cấp máu cho cả hệ thần kinh trung ương (tủy sống) và hệ cơ xương khớp vùng lưng.
+Câu 50
+Trong một số biến thể, động mạch đốt sống trái có thể có nguyên ủy trực tiếp từ cung động mạch chủ. Vị trí thường gặp của nguyên ủy này là ở đâu?
+A. Giữa thân động mạch cánh tay đầu và động mạch cảnh chung trái.
+B. Giữa động mạch cảnh chung trái và động mạch dưới đòn trái.
+C. Ở bên phải của thân động mạch cánh tay đầu.
+D. Ở phần xa của cung, sau động mạch dưới đòn trái.
+Đáp án: B
+Giải thích: Thông thường, động mạch đốt sống trái là nhánh đầu tiên của động mạch dưới đòn trái. Tuy nhiên, một biến thể giải phẫu khá phổ biến (khoảng 2.4-5.8% dân số) là động mạch đốt sống trái có nguyên ủy trực tiếp từ cung động mạch chủ. Khi điều này xảy ra, nó thường xuất phát từ cung động mạch chủ, tại vị trí giữa động mạch cảnh chung trái và động mạch dưới đòn trái. Biến thể này thường không gây triệu chứng nhưng có ý nghĩa quan trọng trong các thủ thuật can thiệp nội mạch hoặc phẫu thuật vùng cung động mạch chủ.
+2.2. Hội chứng Tĩnh mạch và Chèn ép
+Câu 51
+Một bệnh nhân nam 60 tuổi, nghiện rượu lâu năm, nhập viện vì nôn ra máu đỏ tươi lượng nhiều. Nội soi cấp cứu phát hiện các búi giãn tĩnh mạch thực quản đang chảy máu. Tình trạng này là biến chứng của việc tăng áp lực trong hệ thống tĩnh mạch nào?
+A. Hệ tĩnh mạch chủ trên
+B. Hệ tĩnh mạch chủ dưới
+C. Hệ tĩnh mạch đơn
+D. Hệ tĩnh mạch cửa
+Đáp án: D
+Giải thích: Nghiện rượu lâu năm là nguyên nhân hàng đầu gây xơ gan. Trong xơ gan, các mô sẹo trong gan làm cản trở dòng máu chảy qua gan. Điều này làm tăng áp lực một cách nghiêm trọng trong hệ tĩnh mạch cửa, hệ thống dẫn máu từ các tạng tiêu hóa đến gan. Tình trạng này được gọi là tăng áp lực tĩnh mạch cửa.
+Để giảm áp, máu sẽ tìm cách đi vòng qua gan để về tuần hoàn hệ thống thông qua các vòng nối cửa-chủ. Một trong những vòng nối quan trọng nhất là giữa tĩnh mạch vị trái (thuộc hệ cửa) và các tĩnh mạch thực quản (thuộc hệ đơn, đổ về tĩnh mạch chủ trên). Áp lực cao làm các tĩnh mạch thực quản này giãn to ra, tạo thành các búi giãn tĩnh mạch thực quản. Các búi giãn này có thành mỏng và rất dễ vỡ, gây xuất huyết tiêu hóa ồ ạt, đe dọa tính mạng.
+Câu 52
+Vòng nối cửa-chủ gây ra giãn tĩnh mạch thực quản ở bệnh nhân trên là sự thông nối giữa các tĩnh mạch nào?
+A. Tĩnh mạch vị trái (hệ cửa) và các tĩnh mạch thực quản thuộc hệ tĩnh mạch đơn (hệ chủ).
+B. Tĩnh mạch lách (hệ cửa) và tĩnh mạch thận trái (hệ chủ).
+C. Tĩnh mạch mạc treo tràng dưới (hệ cửa) và tĩnh mạch sinh dục trái (hệ chủ).
+D. Các tĩnh mạch cạnh rốn (hệ cửa) và các tĩnh mạch thượng vị (hệ chủ).
+Đáp án: A
+Giải thích: Giãn tĩnh mạch thực quản là biểu hiện lâm sàng của vòng nối cửa-chủ tại vị trí tâm vị - thực quản. Cụ thể, đây là sự thông nối giữa:
+Hệ cửa:  Máu từ  tĩnh mạch vị trái , một nhánh trực tiếp của tĩnh mạch cửa, chảy ngược dòng lên các nhánh thực quản của nó.
+Hệ chủ:  Máu sau đó đổ vào các  tĩnh mạch thực quản dưới  vốn thuộc hệ thống  tĩnh mạch đơn , rồi từ đó đổ về tĩnh mạch chủ trên.
+Khi áp lực tĩnh mạch cửa tăng cao, dòng chảy lớn qua vòng nối này làm các tĩnh mạch thực quản giãn to, tạo thành các búi giãn. Các lựa chọn khác mô tả các vòng nối cửa-chủ ở các vị trí khác:
+B: Vòng nối lách-thận.
+D: Vòng nối quanh rốn, gây ra dấu hiệu "đầu sứa".
+Câu 53
+Một bệnh nhân nữ 70 tuổi bị ung thư phổi thùy trên bên phải, nhập viện vì tình trạng sưng to ở mặt, cổ và cả hai tay trong vài tuần gần đây. Khám thấy các tĩnh mạch ở cổ và thành ngực trên nổi rõ. Dấu hiệu Pemberton dương tính (bệnh nhân đỏ mặt và khó thở khi giơ hai tay lên cao). Chẩn đoán phù hợp nhất là gì?
+A. Suy tim sung huyết
+B. Dị ứng thuốc hóa trị
+C. Hội chứng chèn ép tĩnh mạch chủ trên 
+D. Tràn dịch màng ngoài tim
+Đáp án: C
+Giải thích: Bệnh cảnh này là điển hình của Hội chứng chèn ép tĩnh mạch chủ trên. SVC là tĩnh mạch nhận máu từ đầu, cổ, hai chi trên và phần trên ngực. Khi nó bị chèn ép hoặc tắc nghẽn, máu sẽ ứ trệ ở các vùng này, gây ra các triệu chứng kinh điển:
+Phù áo khoác:  Sưng ở mặt, cổ, hai tay và ngực trên.
+Tuần hoàn bàng hệ:  Các tĩnh mạch nông ở cổ và ngực nổi rõ do máu cố gắng tìm đường về tim qua các kênh phụ.
+Khó thở, ho, khàn tiếng:  Do phù nề đường thở trên.
+Nguyên nhân phổ biến nhất của hội chứng này là do các khối u ác tính trong trung thất chèn ép vào SVC, đặc biệt là ung thư phổi (nhất là ở thùy trên phải, gần đường đi của SVC) và u lympho. Dấu hiệu Pemberton dương tính là do việc giơ tay lên cao làm cho lối vào lồng ngực bị thu hẹp, tăng thêm sự chèn ép lên SVC và làm nặng thêm các triệu chứng ứ trệ.
+Câu 54
+Một phụ nữ trẻ, gầy, 28 tuổi, đến khám vì đau âm ỉ hông trái và tiểu máu vi thể kéo dài. Siêu âm Doppler và CT bụng cho thấy tĩnh mạch thận trái bị giãn ở đoạn gần thận và bị hẹp ở đoạn đi qua giữa động mạch chủ bụng và động mạch mạc treo tràng trên. Tình trạng này được gọi là gì?
+A. Hội chứng May-Thurner
+B. Hội chứng Kẹp hạt dẻ 
+C. Hội chứng Budd-Chiari
+D. Hội chứng Leriche
+Đáp án: B
+Giải thích:
+Hội chứng Kẹp hạt dẻ là một hội chứng chèn ép mạch máu gây ra do tĩnh mạch thận trái bị kẹp giữa động mạch chủ bụng (phía sau) và động mạch mạc treo tràng trên (phía trước). Sự chèn ép này làm tăng áp lực trong tĩnh mạch thận trái, dẫn đến:
+Ứ máu ở thận trái:  Gây đau hông trái 
+Vỡ các tĩnh mạch nhỏ vào hệ thống đài-bể thận:  Gây tiểu máu, có thể là đại thể hoặc vi thể.
+Tăng áp lực trong các nhánh của tĩnh mạch thận trái:  Gây giãn tĩnh mạch sinh dục trái (dẫn đến varicocele ở nam hoặc hội chứng sung huyết chậu ở nữ) và protein niệu tư thế đứng.
+Hội chứng này thường gặp hơn ở những người trẻ, gầy, do lớp mỡ đệm trong khoang sau phúc mạc mỏng, làm cho góc giữa động mạch chủ và SMA hẹp hơn.
+A sai:  Hội chứng May-Thurner là tình trạng động mạch chậu chung phải chèn ép tĩnh mạch chậu chung trái.
+C sai:  Hội chứng Budd-Chiari là tắc nghẽn các tĩnh mạch gan.
+D sai:  Hội chứng Leriche là tắc nghẽn đoạn cuối động mạch chủ bụng và hai động mạch chậu chung.
+Câu 55
+Một bệnh nhân nam được chẩn đoán mắc Hội chứng Kẹp hạt dẻ. Anh ta có khả năng phát triển thêm tình trạng nào sau đây?
+A. Giãn tĩnh mạch thừng tinh bên phải
+B. Giãn tĩnh mạch thừng tinh bên trái
+C. Tràn dịch màng tinh hoàn hai bên
+D. Teo tinh hoàn bên phải
+Đáp án: B
+Giải thích: Tĩnh mạch thận trái nhận máu đổ về từ ba nguồn chính: thận trái, tuyến thượng thận trái (qua tĩnh mạch thượng thận trái) và tinh hoàn trái (qua tĩnh mạch tinh hoàn trái). Trong Hội chứng Kẹp hạt dẻ, sự chèn ép tĩnh mạch thận trái làm tăng áp lực trong toàn bộ hệ thống tĩnh mạch này. Áp lực cao này sẽ truyền ngược lại vào tĩnh mạch tinh hoàn trái, làm cho các đám rối tĩnh mạch hình dây leo trong thừng tinh bị giãn ra, gây nên  giãn tĩnh mạch thừng tinh bên trái . Đây là một trong những biểu hiện ngoài thận phổ biến của hội chứng.
+A, D sai:  Tĩnh mạch tinh hoàn phải đổ trực tiếp vào tĩnh mạch chủ dưới, không liên quan đến áp lực trong tĩnh mạch thận trái, do đó không bị ảnh hưởng.
+C sai:  Tràn dịch màng tinh hoàn có cơ chế bệnh sinh khác.
+Câu 56
+Trong trường hợp tắc tĩnh mạch chủ dưới mạn tính, tuần hoàn bàng hệ nào sau đây đóng vai trò quan trọng nhất để đưa máu từ phần dưới cơ thể về tim?
+A. Vòng nối cửa-chủ qua tĩnh mạch thực quản.
+B. Hệ tĩnh mạch đơn qua các tĩnh mạch thắt lưng lên.
+C. Vòng nối giữa các tĩnh mạch thượng vị trên và dưới.
+D. Hệ thống đám rối tĩnh mạch đốt sống Batson.
+Đáp án: B
+Giải thích:
+Khi tĩnh mạch chủ dưới (IVC) bị tắc, cơ thể phải tìm đường đưa máu từ chi dưới và bụng về tim. Kênh tuần hoàn bên quan trọng và hiệu quả nhất trong trường hợp này là hệ tĩnh mạch đơn. Máu từ các tĩnh mạch chậu chung sẽ chảy ngược vào các tĩnh mạch thắt lưng, sau đó vào các tĩnh mạch thắt lưng lên (phải và trái). Các tĩnh mạch thắt lưng lên này chính là nguồn gốc của tĩnh mạch đơn (bên phải) và tĩnh mạch bán đơn (bên trái). Từ đó, máu đi lên trong trung thất sau và cuối cùng đổ vào tĩnh mạch chủ trên, hoàn thành đường đi vòng qua chỗ tắc.
+A sai:  Vòng nối cửa-chủ có vai trò trong tăng áp lực tĩnh mạch cửa, không phải tắc IVC.
+C sai:  Vòng nối này quan trọng nhưng chỉ là một phần của mạng lưới tuần hoàn bàng hệ thành bụng, không đủ lớn để xử lý toàn bộ lưu lượng máu từ phần dưới cơ thể.
+D sai:  Đám rối Batson cũng là một đường phụ, nhưng hệ tĩnh mạch đơn có lưu lượng lớn hơn và là đường chính.
+Câu 57
+Một bệnh nhân xơ gan cổ trướng nặng, khám lâm sàng thấy các tĩnh mạch nổi ngoằn ngoèo tỏa ra từ rốn. Dấu hiệu này được gọi là "đầu sứa" và là biểu hiện của vòng nối cửa-chủ tại vị trí nào?
+A. Vòng nối thực quản
+B. Vòng nối trực tràng
+C. Vòng nối quanh rốn
+D. Vòng nối sau phúc mạc
+Đáp án: C
+Giải thích:
+Dấu hiệu "đầu sứa" là một biểu hiện kinh điển của tăng áp lực tĩnh mạch cửa nặng và mạn tính. Nó là kết quả của sự tái thông và giãn nở của vòng nối cửa-chủ quanh rốn. Cụ thể:
+Hệ cửa:  Máu từ tĩnh mạch cửa chảy ngược vào các  tĩnh mạch cạnh rốn , là các tĩnh mạch nhỏ đi trong dây chằng tròn của gan (di tích của tĩnh mạch rốn thai nhi).
+Hệ chủ:  Từ vùng rốn, máu sau đó đổ vào các  tĩnh mạch nông của thành bụng , như các tĩnh mạch thượng vị, rồi từ đó đổ về tĩnh mạch chủ trên và dưới.
+Sự giãn to của các tĩnh mạch nông này tạo ra hình ảnh các đường xanh tím ngoằn ngoèo tỏa ra từ rốn, giống như những con rắn trên đầu của Medusa trong thần thoại Hy Lạp.
+Câu 58
+Nguyên nhân không do ung thư (lành tính) phổ biến nhất gây ra Hội chứng SVC là gì?
+A. Phình động mạch chủ
+B. Viêm trung thất xơ hóa 
+C. Cục máu đông liên quan đến dụng cụ nội mạch (catheter, máy tạo nhịp)
+D. Bướu giáp chìm
+Đáp án: C
+Giải thích:
+Trong quá khứ, các bệnh nhiễm trùng như lao và giang mai là nguyên nhân lành tính chính gây hội chứng SVC. Tuy nhiên, trong kỷ nguyên y học hiện đại, nguyên nhân lành tính phổ biến nhất gây ra hội chứng SVC là do các biến chứng liên quan đến dụng cụ cấy ghép nội mạch. Việc đặt các đường truyền tĩnh mạch trung tâm, dây điện cực máy tạo nhịp tim, hoặc catheter lọc máu qua tĩnh mạch dưới đòn hoặc tĩnh mạch cảnh và đi vào SVC có thể gây tổn thương nội mạc. Sự tổn thương này, cùng với sự hiện diện của vật lạ, thúc đẩy quá trình hình thành  cục máu đông  trong lòng SVC, dẫn đến tắc nghẽn và gây ra hội chứng.
+Câu 59
+Một bệnh nhân nữ 40 tuổi, có tiền sử đặt catheter lọc máu dài ngày qua tĩnh mạch dưới đòn trái, nay xuất hiện phù mặt và tay trái. Chụp venography cho thấy tắc hoàn toàn tĩnh mạch cánh tay đầu trái. Tuần hoàn bàng hệ sẽ phát triển qua các tĩnh mạch nào để đưa máu từ tay trái về tim?
+A. Qua tĩnh mạch cảnh ngoài và các tĩnh mạch mặt.
+B. Qua tĩnh mạch gian sườn trên trái đổ vào hệ tĩnh mạch đơn.
+C. Qua các tĩnh mạch giáp dưới và đám rối tĩnh mạch giáp.
+D. Tất cả các phương án trên.
+Đáp án: D
+Giải thích: Khi một tĩnh mạch lớn như tĩnh mạch cánh tay đầu trái bị tắc, cơ thể sẽ huy động nhiều kênh tuần hoàn bàng hệ để đưa máu về tim. Máu từ đầu và tay trái có thể đi qua:
+Các tĩnh mạch cảnh ngoài và cảnh trước:  Nối với nhau ở cổ và đổ về bên đối diện (bên phải).
+Các tĩnh mạch giáp dưới:  Có sự thông nối với nhau qua đường giữa ở trước khí quản.
+Hệ tĩnh mạch đơn:  Máu từ các tĩnh mạch gian sườn sau bên trái (do tĩnh mạch gian sườn trên trái thu nhận) có thể đổ vào hệ bán đơn/bán đơn phụ rồi qua tĩnh mạch đơn để về SVC.
+Các đám rối tĩnh mạch đốt sống: Là một mạng lưới thông nối rộng khắp.
+Do đó, tất cả các con đường trên đều góp phần vào việc hình thành tuần hoàn bàng hệ, mặc dù mức độ hiệu quả của mỗi đường có thể khác nhau.
+Câu 60
+Hội chứng May-Thurner (còn gọi là hội chứng chèn ép tĩnh mạch chậu) là tình trạng chèn ép của:
+A. Tĩnh mạch chậu chung trái bởi động mạch chậu chung phải.
+B. Tĩnh mạch chậu chung phải bởi động mạch chậu chung trái.
+C. Tĩnh mạch chậu ngoài trái bởi động mạch chậu ngoài phải.
+D. Tĩnh mạch chậu trong phải bởi niệu quản phải.
+Đáp án: A
+Giải thích: Hội chứng May-Thurner là một tình trạng giải phẫu trong đó động mạch chậu chung phải, trên đường đi bắt chéo qua tĩnh mạch chậu chung trái để đến chi dưới phải, đã chèn ép tĩnh mạch này vào thân đốt sống thắt lưng L5 ở phía sau. Sự chèn ép mạn tính này có thể gây hẹp lòng tĩnh mạch, cản trở dòng máu từ chi dưới trái trở về, và là một yếu tố nguy cơ quan trọng gây ra huyết khối tĩnh mạch sâu ở chi dưới trái mà không có nguyên nhân rõ ràng nào khác.
+Câu 61
+Một bệnh nhân bị xơ gan và tăng áp lực tĩnh mạch cửa có biểu hiện trĩ nội nặng và chảy máu. Điều này liên quan đến vòng nối cửa-chủ giữa:
+A. Tĩnh mạch trực tràng trên (hệ cửa) và tĩnh mạch trực tràng dưới (hệ chủ).
+B. Tĩnh mạch trực tràng giữa (hệ cửa) và tĩnh mạch trực tràng dưới (hệ chủ).
+C. Tĩnh mạch trực tràng trên (hệ chủ) và tĩnh mạch trực tràng dưới (hệ cửa).
+D. Tĩnh mạch cùng giữa (hệ cửa) và tĩnh mạch trực tràng trên (hệ chủ).
+Đáp án: A
+Giải thích: Vùng ống hậu môn-trực tràng là một vị trí quan trọng khác của vòng nối cửa-chủ.
+Hệ cửa:  Phần trên của trực tràng được dẫn lưu bởi  tĩnh mạch trực tràng trên , là nhánh tận cùng của  tĩnh mạch mạc treo tràng dưới  (thuộc hệ cửa).
+Hệ chủ:  Phần giữa và dưới của ống hậu môn được dẫn lưu bởi các  tĩnh mạch trực tràng giữa và dưới , chúng đổ vào tĩnh mạch chậu trong và tĩnh mạch thẹn trong, cuối cùng về  tĩnh mạch chủ dưới  (thuộc hệ chủ).
+Khi có tăng áp lực tĩnh mạch cửa, máu sẽ chảy ngược từ tĩnh mạch trực tràng trên vào đám rối tĩnh mạch trực tràng, làm giãn các tĩnh mạch này và gây ra trĩ nội (anorectal varices), dễ chảy máu.
+Câu 62
+Trong hội chứng Budd-Chiari, sự tắc nghẽn xảy ra ở đâu?
+A. Tĩnh mạch cửa
+B. Tĩnh mạch lách
+C. Các tĩnh mạch gan
+D. Tĩnh mạch chủ dưới đoạn trong gan
+Đáp án: C
+Giải thích: Hội chứng Budd-Chiari là một tình trạng hiếm gặp nhưng nghiêm trọng, được định nghĩa bởi sự tắc nghẽn dòng chảy của máu ra khỏi gan. Sự tắc nghẽn này có thể xảy ra ở bất kỳ vị trí nào từ các tĩnh mạch gan nhỏ, các tĩnh mạch gan lớn, cho đến chỗ đổ của chúng vào tĩnh mạch chủ dưới. Nguyên nhân thường là do huyết khối. Sự tắc nghẽn này dẫn đến ứ máu trong gan, gây tăng áp lực tĩnh mạch cửa thứ phát (loại sau xoang), hoại tử tế bào gan, và cuối cùng là xơ gan. Các triệu chứng kinh điển bao gồm đau bụng, báng bụng và gan to.
+A và B sai:  Tắc tĩnh mạch cửa hoặc tĩnh mạch lách gây tăng áp lực tĩnh mạch cửa loại trước gan, không phải hội chứng Budd-Chiari.
+D sai:  Tắc tĩnh mạch chủ dưới đoạn trong gan cũng có thể gây ra hội chứng Budd-Chiari, nhưng tắc nghẽn chính các tĩnh mạch gan là định nghĩa cốt lõi và phổ biến hơn.
+Câu 63
+Một bệnh nhân được đặt catheter tĩnh mạch trung tâm qua đường tĩnh mạch dưới đòn trái. Khi chụp X-quang kiểm tra, đầu catheter lại nằm ở vị trí thấp, bên trái cột sống và hướng xuống dưới. Bệnh nhân có khả năng có bất thường bẩm sinh nào?
+A. Tồn tại tĩnh mạch chủ trên trái
+B. Tĩnh mạch chủ dưới bị gián đoạn với sự tiếp nối của tĩnh mạch đơn
+C. Cung động mạch chủ bên phải
+D. Tĩnh mạch cánh tay đầu trái đi sau khí quản
+Đáp án: A
+Giải thích: Bình thường, catheter đi từ tĩnh mạch dưới đòn trái sẽ qua tĩnh mạch cánh tay đầu trái, đi ngang sang phải rồi vào tĩnh mạch chủ trên và xuống tâm nhĩ phải. Hình ảnh catheter đi thẳng xuống ở bên trái trung thất là dấu hiệu kinh điển của tồn tại tĩnh mạch chủ trên trái (PLSVC).
+Đây là bất thường tĩnh mạch lồng ngực phổ biến nhất, do sự không thoái triển của tĩnh mạch tim trước chung bên trái trong thời kỳ phôi thai. Trong hơn 90% trường hợp, PLSVC sẽ đi xuống, bắt chéo trước hilum phổi trái và đổ vào tâm nhĩ phải thông qua xoang vành bị giãn to. Việc nhận biết bất thường này rất quan trọng để tránh đặt sai vị trí các thiết bị nội mạch như máy tạo nhịp.
+Câu 64
+Hội chứng cường lách ở bệnh nhân tăng áp lực tĩnh mạch cửa được đặc trưng bởi bộ ba triệu chứng nào?
+A. Lách to, tăng tiểu cầu, tăng bạch cầu.
+B. Lách to, giảm các dòng tế bào máu (hồng cầu, bạch cầu, tiểu cầu), tủy xương bình thường hoặc tăng sinh.
+C. Lách nhỏ, giảm các dòng tế bào máu, tủy xương suy.
+D. Lách to, tăng huyết áp hệ thống, protein niệu.
+Đáp án: B
+Giải thích:
+Tăng áp lực tĩnh mạch cửa gây ứ máu ở lách, dẫn đến lách to. Lách to sẽ tăng cường chức năng của nó là bắt giữ và phá hủy các tế bào máu. Tình trạng này được gọi là cường lách. Nó được định nghĩa bởi bộ ba kinh điển:
+Lách to .
+Giảm một hoặc nhiều dòng tế bào máu ngoại vi  (thiếu máu, giảm bạch cầu, giảm tiểu cầu). Giảm tiểu cầu thường là biểu hiện sớm nhất và rõ nhất.
+Tủy xương bình thường hoặc tăng sinh để bù lại sự phá hủy tế bào ở ngoại vi.
+Cường lách làm tăng nguy cơ chảy máu (do giảm tiểu cầu) và nhiễm trùng (do giảm bạch cầu) ở bệnh nhân xơ gan.
+Câu 65
+Trong hội chứng SVC, tuần hoàn bàng hệ giữa hệ chủ trên và chủ dưới có thể phát triển qua tĩnh mạch nào ở thành ngực-bụng trước?
+A. Tĩnh mạch ngực ngoài
+B. Tĩnh mạch ngực-lưng
+C. Tĩnh mạch ngực trong và tĩnh mạch thượng vị trên
+D. Tĩnh mạch gian sườn trên
+Đáp án: C
+Giải thích: Khi SVC bị tắc, máu từ phần trên cơ thể tìm đường xuống IVC. Một con đường quan trọng chạy dọc theo thành ngực-bụng trước. Máu từ các nhánh của tĩnh mạch dưới đòn và tĩnh mạch cánh tay đầu sẽ đi vào tĩnh mạch ngực trong. Tĩnh mạch này sẽ nối với tĩnh mạch thượng vị trên. Tĩnh mạch thượng vị trên lại nối với tĩnh mạch thượng vị dưới, một nhánh của tĩnh mạch chậu ngoài. Từ đó, máu đổ vào tĩnh mạch chậu chung rồi vào IVC, hoàn thành vòng nối. Sự giãn nở của các tĩnh mạch này có thể quan sát được trên thành bụng.
+Câu 66
+Bệnh lý não gan ở bệnh nhân xơ gan có liên quan đến cơ chế nào sau đây?
+A. Gan không sản xuất đủ yếu tố đông máu.
+B. Tăng áp lực trong tĩnh mạch cửa gây phù não.
+C. Các chất độc (đặc biệt là amoniac) từ ruột đi vòng qua gan qua các shunt cửa-chủ và lên não.
+D. Giảm albumin máu gây giảm áp lực keo và thoát dịch vào não.
+Đáp án: C
+Giải thích: Một trong những chức năng quan trọng của gan là giải độc, đặc biệt là chuyển hóa amoniac (NH3) - một sản phẩm độc hại từ quá trình chuyển hóa protein ở ruột - thành urê không độc để thải qua thận. Trong bệnh xơ gan có tăng áp lực tĩnh mạch cửa, hai yếu tố góp phần gây ra bệnh lý não gan:
+Suy chức năng tế bào gan:  Gan bị tổn thương không còn khả năng chuyển hóa NH3 hiệu quả.
+Shunt cửa-chủ:  Do tăng áp lực cửa, một lượng lớn máu từ ruột chứa đầy NH3 và các chất độc khác sẽ đi qua các vòng nối cửa-chủ (như vòng nối thực quản, trực tràng),  đi vòng qua gan  và vào thẳng tuần hoàn hệ thống.
+Các chất độc này sau đó lên não, gây rối loạn chức năng thần kinh, biểu hiện bằng các triệu chứng từ thay đổi tính cách, lú lẫn, run vẫy đến hôn mê.
+Câu 67
+Một bệnh nhân nữ 22 tuổi, gầy, đến khám vì đau bụng vùng chậu mạn tính, đau tăng khi đứng lâu và đau khi giao hợp. Siêu âm qua ngả âm đạo thấy các đám rối tĩnh mạch quanh tử cung và buồng trứng bị giãn. Chẩn đoán hình ảnh sâu hơn cho thấy có sự chèn ép tĩnh mạch thận trái. Tình trạng của bệnh nhân được gọi là gì?
+A. Lạc nội mạc tử cung
+B. Viêm vùng chậu 
+C. Hội chứng sung huyết chậu thứ phát do Hội chứng Kẹp hạt dẻ
+D. Hội chứng buồng trứng đa nang 
+Đáp án: C
+Giải thích:
+Hội chứng sung huyết chậu là tình trạng giãn các tĩnh mạch trong ổ bụng, đặc biệt là tĩnh mạch buồng trứng, gây ra đau vùng chậu mạn tính. Một trong những nguyên nhân gây ra hội chứng này là do sự chèn ép dòng chảy tĩnh mạch ở thượng nguồn. Trong trường hợp này, bệnh cảnh lâm sàng và hình ảnh học gợi ý mạnh mẽ đến Hội chứng Kẹp hạt dẻ là nguyên nhân gốc rễ.
+Sự chèn ép tĩnh mạch thận trái làm tăng áp lực ngược dòng vào tĩnh mạch buồng trứng trái (vốn đổ vào tĩnh mạch thận trái). Áp lực cao này gây giãn tĩnh mạch buồng trứng trái và các đám rối tĩnh mạch vùng chậu, dẫn đến hội chứng sung huyết chậu. Các triệu chứng như đau bụng chậu, đau khi giao hợp, và đau tăng khi đứng lâu là rất điển hình.
+Câu 68
+Trong phẫu thuật thay đoạn động mạch chủ bụng bị phình, một cấu trúc quan trọng cần được phẫu thuật viên nhận biết và bảo tồn để tránh biến chứng chảy máu sau mổ là tĩnh mạch mạc treo tràng dưới. Tĩnh mạch này thường đổ vào đâu?
+A. Tĩnh mạch chủ dưới
+B. Tĩnh mạch cửa
+C. Tĩnh mạch lách
+D. Tĩnh mạch thận trái
+Đáp án: C
+Giải thích:
+Không giống như động mạch mạc treo tràng dưới tách ra trực tiếp từ động mạch chủ, tĩnh mạch mạc treo tràng dưới (IMV) có đường đi và nơi đổ về khác. IMV dẫn lưu máu từ đại tràng trái và trực tràng, sau đó đi lên ở bên trái động mạch chủ bụng. Trong đa số các trường hợp, nó đi ra sau thân tụy và đổ vào tĩnh mạch lách. Sau đó, máu từ IMV cùng với máu từ lách sẽ theo tĩnh mạch lách hợp với tĩnh mạch mạc treo tràng trên để tạo thành tĩnh mạch cửa. Trong phẫu thuật vùng này, việc nhận biết và thắt IMV đúng cách là rất quan trọng.
+Câu 69
+Hội chứng Leriche là tình trạng tắc nghẽn do xơ vữa động mạch xảy ra ở vị trí nào?
+A. Cung động mạch chủ
+B. Động mạch thân tạng và mạc treo tràng trên
+C. Động mạch thận hai bên
+D. Chỗ chẽ đôi của động mạch chủ bụng và hai động mạch chậu chung
+Đáp án: D
+Giải thích: Hội chứng Leriche, hay bệnh tắc động mạch chủ-chậu, là một dạng của bệnh động mạch ngoại biên (PAD) đặc trưng bởi sự tắc nghẽn do mảng xơ vữa tại chỗ chẽ đôi của động mạch chủ bụng, thường lan vào cả hai động mạch chậu chung. Tình trạng này làm giảm nghiêm trọng lưu lượng máu đến cả hai chi dưới và các cơ quan vùng chậu. Bộ ba triệu chứng kinh điển của hội chứng Leriche ở nam giới bao gồm:
+Đau cách hồi  ở hông, mông và đùi 
+Mất hoặc yếu mạch đùi  hai bên.
+Rối loạn cương dương  
+Câu 70
+Một bệnh nhân bị tắc tĩnh mạch chủ dưới hoàn toàn đoạn dưới thận. Sau một thời gian, bệnh nhân không có triệu chứng phù chi dưới nặng. Điều này có thể được giải thích do sự phát triển hiệu quả của tuần hoàn bàng hệ. Tĩnh mạch nào sau đây đóng vai trò là cầu nối quan trọng trong hệ thống bàng hệ này?
+A. Tĩnh mạch cửa
+B. Tĩnh mạch gan
+C. Tĩnh mạch thắt lưng lên
+D. Tĩnh mạch thượng vị dưới
+Đáp án: C
+Giải thích: Như đã đề cập, hệ tĩnh mạch đơn là kênh tuần hoàn bên chính khi IVC bị tắc. Cầu nối quan trọng để đưa máu từ hệ thống IVC (cụ thể là từ các tĩnh mạch chậu chung và các tĩnh mạch thắt lưng) vào hệ thống tĩnh mạch đơn chính là các tĩnh mạch thắt lưng lên. Đây là các tĩnh mạch dọc, chạy sau cơ thắt lưng lớn, nối các tĩnh mạch thắt lưng ở các tầng khác nhau. Ở ngang mức L1, tĩnh mạch thắt lưng lên phải hợp với tĩnh mạch dưới sườn phải để tạo thành tĩnh mạch đơn. Tương tự, bên trái, tĩnh mạch thắt lưng lên trái hợp với tĩnh mạch dưới sườn trái để tạo thành tĩnh mạch bán đơn. Khi IVC bị tắc, các tĩnh mạch này giãn to ra, trở thành đường dẫn chính cho máu chảy ngược lên hệ đơn và về tim.
+2.3. Giải phẫu Can thiệp và Phẫu thuật
+Câu 71
+Khi thực hiện thủ thuật đặt catheter vào tĩnh mạch trung tâm qua đường tĩnh mạch dưới đòn phải, đầu catheter cần được đặt ở vị trí lý tưởng nào để đo áp lực tĩnh mạch trung tâm (CVP) chính xác và an toàn?
+A. Trong tĩnh mạch cánh tay đầu phải.
+B. Trong tâm nhĩ phải.
+C. Tại chỗ nối giữa tĩnh mạch chủ trên và tâm nhĩ phải.
+D. Trong tĩnh mạch chủ dưới.
+Đáp án: C
+Giải thích: Vị trí lý tưởng để đầu catheter tĩnh mạch trung tâm nằm là ở đoạn xa của tĩnh mạch chủ trên, ngay tại chỗ nối của nó với tâm nhĩ phải.
+An toàn:  Đặt catheter ở vị trí này tránh được nguy cơ đầu catheter chọc vào thành tâm nhĩ hoặc tâm thất, có thể gây rối loạn nhịp tim hoặc thậm chí thủng tim và chèn ép tim cấp.
+Chính xác:  Vị trí này nằm ngoài vùng co bóp của tâm nhĩ nhưng đủ gần để phản ánh chính xác áp lực cuối tâm trương của tâm nhĩ phải, tức là áp lực tĩnh mạch trung tâm (CVP), một thông số huyết động quan trọng.
+A sai:  Đặt trong tĩnh mạch cánh tay đầu sẽ cho giá trị CVP không chính xác.
+B sai:  Đặt trong tâm nhĩ phải làm tăng nguy cơ rối loạn nhịp và thủng tim.
+D sai:  Catheter từ đường trên không thể vào tĩnh mạch chủ dưới.
+Câu 72
+Trong phẫu thuật cắt gan, phẫu thuật viên có thể thực hiện thủ thuật Pringle để tạm thời kiểm soát chảy máu. Thủ thuật này bao gồm việc kẹp cấu trúc nào?
+A. Các tĩnh mạch gan
+B. Dây chằng gan-tá tràng
+C. Dây chằng liềm
+D. Động mạch chủ bụng
+Đáp án: B
+Giải thích: Thủ thuật Pringle là một kỹ thuật cơ bản trong phẫu thuật gan. Nó bao gồm việc dùng kẹp mạch máu hoặc dây thun để kẹp tạm thời dây chằng gan-tá tràng. Dây chằng này chứa bộ ba cửa: tĩnh mạch cửa, động mạch gan, và ống mật chủ. Bằng cách kẹp dây chằng này, phẫu thuật viên đã chặn cả hai nguồn cấp máu chính cho gan (động mạch gan và tĩnh mạch cửa), giúp giảm thiểu đáng kể lượng máu mất trong quá trình cắt nhu mô gan. Đây là một biện pháp tạm thời và thời gian kẹp phải được kiểm soát chặt chẽ để tránh tổn thương gan do thiếu máu.
+Câu 73
+Khi thực hiện chọc dò màng phổi để hút dịch, để tránh tổn thương bó mạch-thần kinh gian sườn, kim nên được đưa vào vị trí nào của khoang gian sườn?
+A. Ngay sát bờ dưới của xương sườn trên.
+B. Ngay sát bờ trên của xương sườn dưới.
+C. Chính giữa khoang gian sườn.
+D. Sát cột sống.
+Đáp án: B
+Giải thích: Bó mạch-thần kinh gian sườn, bao gồm tĩnh mạch, động mạch và thần kinh gian sườn, chạy trong rãnh sườn ở bờ dưới của xương sườn. Để tránh làm tổn thương các cấu trúc quan trọng này (đặc biệt là động mạch và thần kinh), quy tắc an toàn khi thực hiện các thủ thuật xâm lấn vào khoang gian sườn (như chọc dò dịch, đặt ống dẫn lưu) là luôn đi kim  sát bờ trên của xương sườn dưới . Vị trí này nằm xa bó mạch-thần kinh của khoang gian sườn đó, do đó giảm thiểu nguy cơ chảy máu hoặc đau mạn tính sau thủ thuật.
+Câu 74
+Trong phẫu thuật sửa chữa phình động mạch chủ bụng dưới thận, phẫu thuật viên phải cẩn thận bóc tách và bảo tồn một tĩnh mạch lớn thường bắt chéo trước động mạch chủ ở đoạn này. Đó là tĩnh mạch nào?
+A. Tĩnh mạch thận trái
+B. Tĩnh mạch thận phải
+C. Tĩnh mạch lách
+D. Tĩnh mạch mạc treo tràng dưới
+Đáp án: A
+Giải thích: Phình động mạch chủ bụng (AAA) thường xảy ra ở đoạn dưới thận. Trong quá trình phẫu thuật để kẹp cổ túi phình và đặt mảnh ghép nhân tạo, phẫu thuật viên phải tiếp cận động mạch chủ ở phía trên và dưới túi phình. Một cấu trúc tĩnh mạch lớn và quan trọng thường bắt chéo ngang qua mặt trước của động mạch chủ ở ngay dưới mức động mạch mạc treo tràng trên là tĩnh mạch thận trái. Tĩnh mạch này đi từ thận trái, bắt chéo trước động mạch chủ để đổ vào tĩnh mạch chủ dưới. Việc làm tổn thương tĩnh mạch này có thể gây chảy máu nghiêm trọng và ứ máu ở thận trái. Do đó, việc nhận dạng, bóc tách cẩn thận và bảo tồn nó là một bước thiết yếu trong phẫu thuật AAA.
+Câu 75
+Một bệnh nhân cần lọc máu (chạy thận nhân tạo) dài ngày. Một trong những đường vào mạch máu vĩnh viễn (AVF) thường được tạo ra bằng cách nối thông động mạch và tĩnh mạch nào ở cẳng tay?
+A. Động mạch trụ và tĩnh mạch nền.
+B. Động mạch quay và tĩnh mạch đầu.
+C. Động mạch gian cốt trước và tĩnh mạch giữa cẳng tay.
+D. Động mạch cánh tay và tĩnh mạch cánh tay.
+Đáp án: B
+Giải thích:
+Mục đích của việc tạo AVF là tạo ra một mạch máu có lưu lượng và áp lực cao, thành mạch dày đủ để có thể chọc kim nhiều lần cho việc lọc máu. Vị trí phổ biến và được ưu tiên nhất là ở cẳng tay không thuận, bằng cách nối thông động mạch quay với tĩnh mạch đầu ở gần cổ tay. Sau khi nối, máu từ động mạch quay sẽ chảy trực tiếp vào tĩnh mạch đầu với áp lực cao, làm cho tĩnh mạch này giãn to ra và thành của nó dày lên ("động mạch hóa"), tạo điều kiện thuận lợi cho việc chọc kim. Việc sử dụng các tĩnh mạch lớn để lọc máu, và nguyên tắc này được áp dụng trong việc tạo ra một đường vào mạch máu bền vững.
+Câu 76
+Trong phẫu thuật cắt bỏ tuyến thượng thận bên phải qua đường mổ bụng sau phúc mạc, phẫu thuật viên cần lưu ý thắt tĩnh mạch thượng thận phải. Tĩnh mạch này có đặc điểm là:
+A. Dài và đổ vào tĩnh mạch thận phải.
+B. Ngắn và đổ trực tiếp vào tĩnh mạch chủ dưới.
+C. Dài và đổ trực tiếp vào tĩnh mạch chủ dưới.
+D. Ngắn và đổ vào tĩnh mạch gan phải.
+Đáp án: B
+Giải thích: Sự dẫn lưu tĩnh mạch của hai tuyến thượng thận là bất đối xứng.
+Tĩnh mạch thượng thận trái:  Dài hơn, thường hợp với tĩnh mạch hoành dưới trái và đổ vào tĩnh mạch thận trái.
+Tĩnh mạch thượng thận phải:  Rất  ngắn  (thường < 1 cm) và đổ  trực tiếp  vào mặt sau-bên của  tĩnh mạch chủ dưới .
+Do đường đi ngắn và vị trí đổ khó tiếp cận, việc thắt tĩnh mạch thượng thận phải trong phẫu thuật là một bước khó khăn và tiềm ẩn nguy cơ. Nếu không cẩn thận, có thể làm rách tĩnh mạch chủ dưới gây chảy máu ồ ạt.
+Câu 77
+Thần kinh nào có nguy cơ bị tổn thương cao nhất trong phẫu thuật mở hoặc can thiệp nội mạch tại vùng eo động mạch chủ và ống động mạch?
+A. Thần kinh hoành trái
+B. Thần kinh lang thang phải
+C. Thần kinh thanh quản quặt ngược trái
+D. Thần kinh tim cổ trên
+Đáp án: C
+Giải thích: Vùng eo động mạch chủ và dây chằng động mạch (di tích của ống động mạch) có mối liên quan giải phẫu cực kỳ mật thiết với thần kinh thanh quản quặt ngược trái. Thần kinh này tách ra từ thần kinh lang thang trái, vòng từ trước ra sau bên dưới cung động mạch chủ, ngay tại vị trí bên trái của dây chằng động mạch. Bất kỳ phẫu thuật nào tại vùng này, chẳng hạn như sửa chữa hẹp eo động mạch chủ, đóng còn ống động mạch, hoặc đặt stent-graft qua cung động mạch chủ, đều có nguy cơ làm căng giãn, chèn ép hoặc cắt đứt thần kinh này. Tổn thương thần kinh thanh quản quặt ngược trái sẽ gây liệt dây thanh âm trái, dẫn đến khàn giọng.
+Câu 78
+Khi thực hiện phẫu thuật cắt thùy dưới phổi phải, phẫu thuật viên cần xác định và thắt các thành phần trong cuống phổi. Thứ tự các cấu trúc chính trong cuống phổi phải từ trước ra sau là:
+A. Tĩnh mạch phổi, Động mạch phổi, Phế quản.
+B. Động mạch phổi, Tĩnh mạch phổi, Phế quản.
+C. Phế quản, Động mạch phổi, Tĩnh mạch phổi.
+D. Tĩnh mạch phổi, Phế quản, Động mạch phổi.
+Đáp án: A
+Giải thích: Cuống phổi (hay rốn phổi) chứa các cấu trúc đi vào và ra khỏi phổi. Sự sắp xếp của các cấu trúc này có sự khác biệt giữa hai bên.
+Cuống phổi phải:  Thứ tự từ trước ra sau là  Tĩnh mạch phổi  (thường là tĩnh mạch phổi trên phải),  Động mạch phổi phải , và  Phế quản chính phải  (V-A-B)
+Cuống phổi trái: Thứ tự từ trước ra sau là Tĩnh mạch phổi (tĩnh mạch phổi trên trái), Động mạch phổi trái, và Phế quản chính trái.
+Tuy nhiên, về vị trí trên-dưới, ở bên phải động mạch phổi nằm trước phế quản, trong khi ở bên trái động mạch phổi nằm trên phế quản. Kiến thức này rất quan trọng để phẫu thuật viên có thể xác định và xử lý đúng từng thành phần, tránh nhầm lẫn gây hậu quả nghiêm trọng. 
+Câu 79
+Trong phẫu thuật Whipple (cắt khối tá-tụy), phẫu thuật viên phải bóc tách khối u ra khỏi các mạch máu lớn phía sau. Cấu trúc mạch máu nào tạo thành ranh giới sau của cổ tụy và là mốc quan trọng để đánh giá khả năng cắt bỏ của khối u?
+A. Tĩnh mạch chủ dưới
+B. Động mạch chủ bụng
+C. Sự hợp lưu của tĩnh mạch mạc treo tràng trên và tĩnh mạch lách (tạo thành tĩnh mạch cửa)
+D. Động mạch thận phải
+Đáp án: C
+Giải thích: Cổ tụy là phần hẹp của tuyến tụy nối giữa đầu tụy và thân tụy. Ngay phía sau cổ tụy là một mốc mạch máu cực kỳ quan trọng: chỗ hợp lưu của tĩnh mạch mạc treo tràng trên (SMV) và tĩnh mạch lách để tạo thành tĩnh mạch cửa. Trong phẫu thuật Whipple cho ung thư đầu tụy, việc khối u có xâm lấn vào hợp lưu tĩnh mạch này hay không là một yếu tố then chốt quyết định khả năng cắt bỏ khối u. Nếu khối u xâm lấn rộng vào thành tĩnh mạch, việc phẫu thuật sẽ rất khó khăn, đòi hỏi phải cắt và tái tạo lại tĩnh mạch, và tiên lượng của bệnh nhân cũng xấu hơn.
+Câu 80
+Một bệnh nhân cần được đặt một bộ lọc tĩnh mạch chủ dưới (IVC filter) để ngăn ngừa thuyên tắc phổi từ huyết khối tĩnh mạch sâu chi dưới. Vị trí lý tưởng để đặt bộ lọc này là ở đâu?
+A. Ngay trên chỗ hợp lưu của hai tĩnh mạch chậu chung.
+B. Ngay dưới chỗ đổ vào của các tĩnh mạch thận.
+C. Ngay trên chỗ đổ vào của các tĩnh mạch thận.
+D. Trong đoạn gan của tĩnh mạch chủ dưới.
+Đáp án: B
+Giải thích: Mục đích của bộ lọc IVC là để "bắt" các cục máu đông di chuyển từ chi dưới lên trước khi chúng đến tim và phổi, trong khi vẫn cho phép máu lỏng đi qua. Vị trí đặt bộ lọc phải thỏa mãn hai điều kiện: (1) nằm trên nguồn gốc của huyết khối (thường là từ chi dưới, qua các tĩnh mạch chậu) và (2) nằm dưới các tĩnh mạch thận để không gây cản trở dòng máu từ thận và tránh nguy cơ huyết khối hình thành tại bộ lọc lan vào tĩnh mạch thận gây suy thận.
+Do đó, vị trí lý tưởng và phổ biến nhất để đặt bộ lọc IVC là trong đoạn tĩnh mạch chủ dưới ngay dưới chỗ đổ vào của các tĩnh mạch thận.
+Phần 3: Phôi thai học và Bất thường bẩm sinh 
+3.. Sự phát triển và bất thường của Cung động mạch chủ
+Câu 81
+Trong quá trình phát triển phôi thai, cung động mạch chủ thứ tư bên trái sẽ phát triển thành cấu trúc nào ở người trưởng thành?
+A. Toàn bộ cung động mạch chủ.
+B. Đoạn cung động mạch chủ giữa động mạch cảnh chung trái và động mạch dưới đòn trái.
+C. Thân động mạch cánh tay đầu.
+D. Động mạch dưới đòn trái.
+Đáp án: B
+Giải thích: Sự hình thành cung động mạch chủ ở người trưởng thành là một quá trình tái cấu trúc phức tạp từ các cung phôi thai đối xứng ban đầu. Cung động mạch chủ hoàn chỉnh có nguồn gốc từ nhiều thành phần:
+Đoạn gần (giữa động mạch chủ lên và thân ĐM cánh tay đầu) phát triển từ túi động mạch chủ.
+Đoạn giữa thân ĐM cánh tay đầu và ĐM cảnh chung trái phát triển từ sừng trái của túi động mạch chủ.
+Đoạn giữa động mạch cảnh chung trái và động mạch dưới đòn trái  phát triển từ  cung động mạch chủ thứ tư (4th arch) bên trái .
+Đoạn xa (sau ĐM dưới đòn trái) phát triển từ động mạch chủ lưng bên trái.
+Do đó, cung động mạch chủ thứ tư bên trái chỉ tạo thành một phần của cung động mạch chủ trưởng thành.
+Câu 82
+Cung động mạch chủ thứ ba hai bên góp phần hình thành nên các động mạch nào sau đây?
+A. Động mạch dưới đòn phải và trái.
+B. Động mạch phổi phải và trái.
+C. Động mạch cảnh chung và đoạn gần của động mạch cảnh trong.
+D. Các động mạch gian sườn.
+Đáp án: C
+Giải thích: Cung động mạch chủ thứ ba, còn được gọi là cung cảnh, đóng vai trò quan trọng trong việc hình thành hệ thống động mạch cảnh cấp máu cho đầu và cổ. Cụ thể, cung thứ ba ở cả hai bên sẽ phát triển thành động mạch cảnh chung và đoạn gần của động mạch cảnh trong. Động mạch cảnh ngoài sau đó sẽ nảy mầm từ cung thứ ba này.
+Câu 83
+Bất thường bẩm sinh "động mạch dưới đòn phải lạc chỗ xảy ra do sự kiện phôi thai nào sau đây?
+A. Tồn tại của cung động mạch chủ thứ tư bên phải.
+B. Thoái triển bất thường của cung động mạch chủ thứ tư bên phải và tồn tại của đoạn xa động mạch chủ lưng phải.
+C. Không hình thành được cung động mạch chủ thứ sáu bên phải.
+D. Thoái triển của cung động mạch chủ thứ ba bên phải.
+Đáp án: B
+Giải thích: Sự phát triển bình thường của động mạch dưới đòn phải bao gồm sự tồn tại của cung động mạch chủ thứ tư phải, một đoạn động mạch chủ lưng phải và động mạch gian đốt thứ bảy phải.
+Trong trường hợp động mạch dưới đòn phải lạc chỗ, có một chuỗi sự kiện bất thường xảy ra:
+Cung động mạch chủ thứ tư bên phải bị thoái triển  (đáng lẽ phải tồn tại).
+Đoạn động mạch chủ lưng bên phải giữa động mạch gian đốt thứ bảy và chỗ hợp nhất với động mạch chủ lưng trái vẫn tồn tại (đáng lẽ phải thoái triển).
+Kết quả là, động mạch dưới đòn phải (hình thành từ động mạch gian đốt thứ bảy phải) không còn nối với động mạch cảnh chung phải nữa. Thay vào đó, nó lại nối với động mạch chủ lưng, và do đó xuất phát từ phần xa của cung động mạch chủ, sau động mạch dưới đòn trái. Điều này buộc nó phải đi vòng qua đường giữa, thường là sau thực quản, để đến cánh tay phải.
+Câu 84
+Cung động mạch chủ thứ sáu, hay cung phổi, phát triển thành các cấu trúc nào?
+A. Động mạch phổi phải và trái, và ống động mạch.
+B. Chỉ có ống động mạch.
+C. Động mạch dưới đòn trái và ống động mạch.
+D. Động mạch phổi phải và trái, và tĩnh mạch phổi.
+Đáp án: A
+Giải thích: Cung động mạch chủ thứ sáu có vai trò hình thành nên các động mạch lớn của tuần hoàn phổi.
+Ở cả hai bên:  Đoạn gần của cung thứ sáu phát triển thành đoạn gần của  động mạch phổi phải và trái  tương ứng.
+Ở bên phải:  Đoạn xa của cung thứ sáu bị thoái triển hoàn toàn.
+Ở bên trái:  Đoạn xa của cung thứ sáu tồn tại trong suốt thời kỳ thai nhi dưới dạng  ống động mạch,  nối động mạch phổi trái với động mạch chủ. Sau khi sinh, ống này sẽ thoái triển thành dây chằng động mạch.
+Câu 85
+Cung động mạch chủ đôi là một bất thường bẩm sinh tạo thành một vòng mạch hoàn chỉnh quanh khí quản và thực quản. Cơ chế phôi thai của bất thường này là gì?
+A. Tồn tại của cung động mạch chủ thứ ba bên phải.
+B. Thoái triển của cung động mạch chủ thứ tư bên trái.
+C. Tồn tại của đoạn động mạch chủ lưng bên phải giữa động mạch gian đốt thứ 7 và chỗ hợp nhất.
+D. Tồn tại của cả hai cung động mạch chủ thứ tư.
+Đáp án: C
+Giải thích: Trong quá trình phát triển bình thường, đoạn động mạch chủ lưng bên phải, nằm giữa động mạch gian đốt thứ 7 và chỗ hợp nhất với động mạch chủ lưng trái, sẽ bị thoái triển. Điều này cho phép cung động mạch chủ chỉ quay sang trái.
+Trong bất thường cung động mạch chủ đôi, đoạn động mạch chủ lưng bên phải này không thoái triển mà vẫn tồn tại. Kết quả là tạo ra hai cung động mạch chủ: một cung bên trái (bình thường) và một cung bên phải (bất thường). Cả hai cung này hợp lại ở phía sau để tạo thành động mạch chủ xuống, tạo thành một vòng mạch máu hoàn chỉnh bao quanh và chèn ép khí quản và thực quản, thường gây ra triệu chứng hô hấp và tiêu hóa sớm. Đáp án D cũng có ý tương tự nhưng C mô tả chính xác hơn đoạn mạch tồn tại.
+Câu 86
+Thân động mạch cánh tay đầuđược hình thành từ cấu trúc phôi thai nào?
+A. Sừng phải của túi động mạch chủ.
+B. Sừng trái của túi động mạch chủ.
+C. Cung động mạch chủ thứ ba bên phải.
+D. Cung động mạch chủ thứ tư bên phải.
+Đáp án: A
+Giải thích: Túi động mạch chủ là cấu trúc ban đầu mà từ đó các cung động mạch chủ xuất phát. Khi các cung tái cấu trúc, bản thân túi động mạch chủ cũng biến đổi. Sừng phải của túi động mạch chủ sẽ phát triển dài ra để tạo thành thân động mạch cánh tay đầu. Trong khi đó, sừng trái của túi động mạch chủ sẽ góp phần tạo thành đoạn cung động mạch chủ giữa thân cánh tay đầu và động mạch cảnh chung trái.
+Câu 87
+Hẹp eo động mạch chủ thường xảy ra ở vị trí nào và liên quan đến cấu trúc phôi thai nào?
+A. Tại cung động mạch chủ thứ ba, liên quan đến động mạch cảnh.
+B. Tại vùng eo động mạch chủ, gần vị trí của ống động mạch.
+C. Tại động mạch chủ lên, liên quan đến các xoang Valsalva.
+D. Tại động mạch chủ bụng, gần các động mạch thận.
+Đáp án: B
+Giải thích: Hẹp eo động mạch chủ là sự hẹp bẩm sinh của lòng động mạch chủ, có ý nghĩa về mặt huyết động. Vị trí hẹp kinh điển nhất là tại eo động mạch chủ, là đoạn nối giữa cung động mạch chủ và động mạch chủ xuống, nằm ngay phía xa so với nguyên ủy của động mạch dưới đòn trái. Vị trí này có liên quan mật thiết đến chỗ bám của  ống động mạch  hoặc dây chằng động mạch sau khi sinh. Một giả thuyết về nguyên nhân là do mô của ống động mạch lạc chỗ vào thành động mạch chủ, khi ống động mạch co thắt và đóng lại sau sinh, nó kéo theo sự co thắt và hẹp lòng động mạch chủ tại vị trí đó.
+Câu 88
+Sự phát triển của động mạch dưới đòn trái có nguồn gốc từ đâu?
+A. Cung động mạch chủ thứ tư bên trái.
+B. Cung động mạch chủ thứ sáu bên trái.
+C. Động mạch gian đốt sống cổ thứ bảy bên trái.
+D. Một nhánh của động mạch chủ lưng trái.
+Đáp án: C
+Giải thích: Sự phát triển của hai động mạch dưới đòn là bất đối xứng.
+Động mạch dưới đòn phải có nguồn gốc phức tạp từ cung động mạch chủ thứ tư phải, một phần động mạch chủ lưng phải và động mạch gian đốt sống cổ thứ bảy phải.
+Ngược lại,  động mạch dưới đòn trái  có nguồn gốc đơn giản hơn nhiều, nó phát triển hoàn toàn từ  động mạch gian đốt sống cổ thứ bảy bên trái . Do sự phát triển của tim và các mạch máu lớn, động mạch này sau đó "di chuyển" lên trên để trở thành nhánh thứ ba của cung động mạch chủ.
+Câu 89
+Sự tồn tại của ống động mạch (PDA) sau sinh sẽ tạo ra một luồng thông (shunt) giữa hai mạch máu nào?
+A. Tĩnh mạch chủ trên và động mạch chủ.
+B. Động mạch chủ và động mạch phổi.
+C. Tâm nhĩ phải và tâm nhĩ trái.
+D. Tĩnh mạch cửa và tĩnh mạch chủ dưới.
+Đáp án: B
+Giải thích:
+Ống động mạch là một mạch máu bình thường trong tuần hoàn thai nhi, nối giữa động mạch chủ (thường là ở đoạn eo) và động mạch phổi (thường là ở chỗ chia đôi hoặc vào động mạch phổi trái). Nó cho phép máu từ thất phải đi vòng qua phổi để vào hệ thống. Sau khi sinh, do thay đổi áp lực và nồng độ oxy, ống này sẽ đóng lại. Nếu nó không đóng lại, tình trạng này gọi là còn ống động mạch (PDA). Sau sinh, áp lực trong động mạch chủ (tuần hoàn hệ thống) cao hơn áp lực trong động mạch phổi, do đó máu sẽ chảy từ  động mạch chủ qua ống động mạch vào động mạch phổi , tạo ra một shunt trái-phải.
+Câu 90
+Động mạch cảnh ngoài hình thành từ đâu trong quá trình phát triển phôi thai?
+A. Trực tiếp từ cung động mạch chủ thứ hai.
+B. Là một chồi nảy ra từ cung động mạch chủ thứ ba.
+C. Từ phần còn lại của cung động mạch chủ thứ nhất.
+D. Từ sừng trái của túi động mạch chủ.
+Đáp án: B
+Giải thích: Trong khi động mạch cảnh chung và đoạn gần động mạch cảnh trong được hình thành trực tiếp từ cung động mạch chủ thứ ba, thì động mạch cảnh ngoài không phải là một phần nguyên thủy của cung này. Thay vào đó, nó phát triển muộn hơn như một chồi mạch máu nảy ra từ cung động mạch chủ thứ ba, sau đó phát triển để cấp máu cho các cấu trúc ở mặt và cổ.
+3.2. Sự phát triển và bất thường của Hệ tĩnh mạch
+Câu 91
+Tĩnh mạch chủ trên (SVC) được hình thành chủ yếu từ các cấu trúc phôi thai nào sau đây?
+A. Tĩnh mạch tim trước chung trái và tĩnh mạch tim sau phải.
+B. Tĩnh mạch tim trước chung phải và tĩnh mạch chung phải.
+C. Cả hai tĩnh mạch tim trước chung.
+D. Tĩnh mạch noãn hoàng phải.
+Đáp án: B
+Giải thích: Trong phôi thai, có hai cặp tĩnh mạch chính là tĩnh mạch tim trước dẫn máu từ phần đầu và tĩnh mạch tim sau dẫn máu từ phần thân. Hai tĩnh mạch này ở mỗi bên hợp lại thành tĩnh mạch chung rồi đổ vào xoang tĩnh mạch của tim.
+Sự hình thành SVC là kết quả của một quá trình tái cấu trúc bất đối xứng:
+Tĩnh mạch tim trước chung phải  và  tĩnh mạch chung phải  phát triển lớn lên và tạo thành  tĩnh mạch chủ trên .
+Tĩnh mạch tim trước chung trái và tĩnh mạch chung trái phần lớn sẽ thoái triển.
+Câu 92
+Bất thường "tồn tại tĩnh mạch chủ trên trái" là do sự kiện phôi thai nào?
+A. Tĩnh mạch tim trước chung phải không phát triển.
+B. Tĩnh mạch tim trước chung trái không thoái triển.
+C. Tĩnh mạch dưới tim trái không thoái triển.
+D. Tĩnh mạch trên tim trái không thoái triển.
+Đáp án: B
+Giải thích: Bình thường, phần lớn hệ thống tĩnh mạch tim trước và tĩnh mạch chung bên trái sẽ thoái triển sau khi tĩnh mạch cánh tay đầu trái hình thành để nối thông hai bên. Bất thường tồn tại tĩnh mạch chủ trên trái xảy ra khi tĩnh mạch tim trước chung bên trái không thoái triển. Nó tiếp tục tồn tại như một mạch máu riêng biệt, dẫn máu từ đầu và tay trái đi xuống. Trong đa số trường hợp, nó sẽ đổ vào tâm nhĩ phải thông qua xoang vành, làm cho xoang vành bị giãn to.
+        `;
+
+        // Bộ Parser được cải tiến để đọc mượt mà định dạng File Word mới
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true; // Bỏ qua tất cả các đoạn dạo đầu cho đến khi gặp "Câu X"
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = line.replace(/^Câu\s*\d+[\.\:]?\s*/i, '').trim();
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; // Bỏ qua toàn bộ phần Giải thích bên dưới
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else {
+                        // Nối văn bản nếu câu hỏi trải dài trên nhiều dòng
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(80 * 60); // 80 phút
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(80 * 60); 
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(80 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') setIsPaused(!isPaused);
+            };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => {
+                return questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+            };
+
+            // Thông điệp được tinh chỉnh phù hợp với Giải Phẫu Mạch Máu
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                
+                if (percent >= 0.9) {
+                    return { 
+                        title: "Bậc Thầy Giải Phẫu!", 
+                        text: "Điểm số tuyệt vời! Bạn đã nắm vững bản đồ mạch máu trong lòng bàn tay. Chúc mừng bạn!", 
+                        icon: "fa-droplet", 
+                        color: "text-yellow-600 bg-yellow-50 border-yellow-200" 
+                    };
+                } else if (percent >= 0.7) {
+                    return { 
+                        title: "Rất Đáng Khen Ngợi!", 
+                        text: "Bạn đã làm rất tốt! Chỉ cần tỉ mỉ hơn một chút ở các nhánh phụ và vòng nối bàng hệ là có thể đạt điểm tuyệt đối.", 
+                        icon: "fa-stethoscope", 
+                        color: "text-rose-500 bg-rose-50 border-rose-200" 
+                    };
+                } else if (percent >= 0.5) {
+                    return { 
+                        title: "Cố Gắng Thêm Chút Nữa!", 
+                        text: "Bạn đã nắm được nền tảng cơ bản. Hãy ôn tập lại các chi tiết nhỏ như nguyên ủy và đường đi của các mạch máu nhé!", 
+                        icon: "fa-book-medical", 
+                        color: "text-orange-500 bg-orange-50 border-orange-200" 
+                    };
+                } else {
+                    return { 
+                        title: "Đừng Vội Bỏ Cuộc!", 
+                        text: "Giải phẫu mạch máu luôn là một thử thách lớn. Hãy dành thêm thời gian đọc kỹ lại phần giải thích và thử sức lại. Kiên trì sẽ thành công!", 
+                        icon: "fa-notes-medical", 
+                        color: "text-red-500 bg-red-50 border-red-200" 
+                    };
+                }
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-rose-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner">
+                                    <i className="fa-solid fa-droplet text-5xl text-white"></i>
+                                </div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Mạch Máu</h1>
+                                <p className="text-rose-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-indigo-100 p-3 rounded-xl text-indigo-600">
+                                            <i className="fa-solid fa-list-check text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p>
+                                            <p className="text-2xl font-black text-slate-800">{questions.length}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600">
+                                            <i className="fa-regular fa-clock text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p>
+                                            <p className="text-2xl font-black text-slate-800">80 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-rose-50 rounded-2xl p-6 mb-10 border border-rose-100 flex items-start gap-4 text-rose-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-rose-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-rose-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-rose-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    className="w-full bg-rose-600 hover:bg-rose-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-rose-600/40 flex items-center justify-center gap-3 uppercase tracking-wide"
+                                >
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`
+                        fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300
+                        ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none
+                    `}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg">
+                                <i className="fa-solid fa-book-open text-xl text-rose-600"></i> Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-xmark text-xl w-6 h-6 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                const isAns = !!answers[i];
+                                if (isAns) {
+                                    style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                }
+                                if (currentIndex === i) style += " ring-2 ring-rose-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50";
+
+                                return (
+                                    <button 
+                                        key={i}
+                                        onClick={() => { setCurrentIndex(i); if(window.innerWidth < 768) setShowMatrix(false); }}
+                                        className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}
+                                    >
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài
+                                </button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-rose-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-rose-700 transition-colors">
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-rose-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-rose-200">
+                                    <i className="fa-solid fa-droplet text-2xl"></i>
+                                </div>
+                                <div className="hidden sm:block">
+                                    <h1 className="text-sm font-black text-slate-800 uppercase tracking-tight line-clamp-1">Giải Phẫu Mạch Máu Ngực - Bụng</h1>
+                                    <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu được biên soạn bởi TeamDrCat</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i>
+                                            {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-rose-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                <button className="md:hidden bg-rose-50 text-rose-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}>
+                                    <i className="fa-solid fa-bars text-lg"></i> <span className="text-sm">Câu hỏi</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-8">
+                                            <i className="fa-solid fa-pause text-5xl"></i>
+                                        </div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <p className="text-slate-500 mb-10 text-lg">Hệ thống đã dừng thời gian để bạn nghỉ ngơi.</p>
+                                        <button onClick={togglePause} className="bg-rose-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-rose-200 hover:bg-rose-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50">
+                                                <i className="fa-solid fa-shield-halved text-4xl"></i>
+                                            </div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            
+                                            {/* Khung Lời Động Viên */}
+                                            {msg && (
+                                                <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}>
+                                                    <i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i>
+                                                    <h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3>
+                                                    <p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p>
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col items-center gap-1 mb-8">
+                                                <div className="flex items-baseline gap-2">
+                                                    <span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span>
+                                                    <span className="text-2xl font-bold text-slate-300">/ {questions.length}</span>
+                                                </div>
+                                                <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p>
+                                            </div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                                                    <p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p>
+                                                    <p className="text-xl font-black text-emerald-700">{calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p>
+                                                    <p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                    <p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p>
+                                                    <p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="bg-orange-50 p-3 rounded-xl border border-orange-100">
+                                                    <p className="text-[10px] font-black text-orange-600 uppercase mb-1">Cờ</p>
+                                                    <p className="text-xl font-black text-orange-700">{flagged.size}</p>
+                                                </div>
+                                            </div>
+
+                                            {/* KHUNG THÔNG BÁO TRA CỨU PDF TEAMDRCAT */}
+                                            <div className="mt-8 p-5 bg-rose-50 rounded-xl border border-rose-100 flex flex-col md:flex-row items-center justify-center gap-4">
+                                                <i className="fa-solid fa-circle-info text-3xl text-rose-500 shrink-0"></i>
+                                                <p className="text-rose-900 font-medium text-sm md:text-base text-left">
+                                                    Bạn có thể tra cứu giải thích đáp án chi tiết ở bản <strong className="text-rose-700 uppercase tracking-wide">PDF</strong> do <strong className="text-slate-900 uppercase tracking-wide">TEAMDRCAT</strong> biên soạn.
+                                                </p>
+                                            </div>
+
+                                            {/* NÚT LÀM LẠI BÀI */}
+                                            <button 
+                                                onClick={restartQuiz}
+                                                className="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                            <div className="flex justify-between items-center mb-6">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="bg-rose-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                    <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600 hover:border-slate-300'}`}>
+                                                        <i className={"fa-solid fa-flag text-sm " + (flagged.has(currentIndex) ? 'text-orange-600' : '')}></i>
+                                                        <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+
+                                            <div className="grid gap-3">
+                                                {['A', 'B', 'C', 'D'].map(key => {
+                                                    const label = currentQ?.options[key];
+                                                    if (!label) return null;
+
+                                                    const isSelected = answers[currentIndex] === key;
+                                                    const isCorrect = currentQ.answer === key;
+
+                                                    let stateStyle = "border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/50";
+                                                    if (hasAnsweredCurrent) {
+                                                        if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                        else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                        else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                    }
+
+                                                    return (
+                                                        <button 
+                                                            key={key}
+                                                            onClick={() => handleSelectAnswer(key)}
+                                                            disabled={hasAnsweredCurrent}
+                                                            className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}
+                                                        >
+                                                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${
+                                                                hasAnsweredCurrent ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') :
+                                                                'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600'
+                                                            }`}>
+                                                                {key}
+                                                            </span>
+                                                            <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                            
+                                                            {hasAnsweredCurrent && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            {hasAnsweredCurrent && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.max(0, p - 1))}
+                                                disabled={currentIndex === 0}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))}
+                                                disabled={currentIndex === questions.length - 1}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
